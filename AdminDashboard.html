@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Mariam Junior School</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.admin-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f3d22;padding:20px}
+.login-box{background:#fff;padding:35px;border-radius:18px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.login-box h2{font-size:20px;color:#1a6b3c}
+.login-box p{color:#666;font-size:13px;margin-bottom:18px}
+.login-box input{width:100%;padding:13px;margin-bottom:12px;border:1px solid #ddd;border-radius:10px;outline:none}
+.logo-icon img{width:70px;height:70px;object-fit:contain;border-radius:50%;background:#fff;padding:5px}
+.admin-layout{display:flex;min-height:100vh}
+.admin-sidebar{width:260px;background:#0f3d22;color:#fff;padding:25px 18px;flex-shrink:0}
+.sidebar-logo{display:flex;gap:12px;align-items:center;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.15)}
+.sidebar-logo h3{font-size:20px}
+.sidebar-logo p{font-size:11px;letter-spacing:2px;color:#ccc}
+.sidebar-nav{display:flex;flex-direction:column;gap:6px}
+.sidebar-link{color:#ccc;text-decoration:none;padding:12px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:14px}
+.sidebar-link.active,.sidebar-link:hover{background:#1a6b3c;color:#fff}
+.sidebar-link .badge{background:#ff9900;color:#fff;padding:2px 8px;border-radius:50px;font-size:11px;margin-left:auto}
+.admin-main{flex:1;background:#f5f7f6;padding:30px;overflow-x:auto}
+.admin-page{display:none}
+.admin-page.active{display:block}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:25px 0}
+.admin-stat{background:#fff;padding:22px;border-radius:14px;display:flex;gap:15px;align-items:center;box-shadow:0 5px 15px rgba(0,0,0,.05)}
+.admin-stat i{font-size:26px;color:#1a6b3c;background:#e8f5ee;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.admin-stat h3{font-size:24px}
+.admin-stat p{font-size:13px;color:#666}
+.admin-card{background:#fff;padding:24px;border-radius:14px;margin-bottom:20px;box-shadow:0 5px 15px rgba(0,0,0,.05)}
+.admin-card h3{margin-bottom:14px}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:14px}
+.admin-table{width:100%;border-collapse:collapse;min-width:700px}
+.admin-table th{background:#1a6b3c;color:#fff;padding:13px;text-align:left;font-size:13px}
+.admin-table td{padding:13px;border-bottom:1px solid #eee;font-size:13px}
+@media(max-width:900px){
+  .admin-layout{flex-direction:column}
+  .admin-sidebar{width:100%}
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN / SETUP -->
+<div id="loginScreen" class="admin-login">
+  <div class="login-box">
+    <div class="logo-icon" style="margin:0 auto 15px"><img src="images/logo.png" alt="logo"></div>
+    <h2>MARIAM JUNIOR SCHOOL</h2>
+    <p id="loginSubtitle">Admin Dashboard Login</p>
+
+    <div id="setupBox" style="display:none">
+      <p style="color:#1a6b3c;font-weight:700">First Time? Create Admin Account</p>
+      <input type="text" id="newAdminUser" placeholder="Create Username e.g. mariam_admin">
+      <input type="password" id="newAdminPass" placeholder="Create Password (min 6 characters)">
+      <input type="password" id="newAdminPass2" placeholder="Confirm Password">
+      <button class="btn primary-btn" id="createAdminBtn" style="width:100%;justify-content:center">Create Admin Account <i class="fas fa-user-plus"></i></button>
+    </div>
+
+    <div id="loginBox">
+      <input type="text" id="adminUser" placeholder="Username" autocomplete="username">
+      <input type="password" id="adminPass" placeholder="Password" autocomplete="current-password">
+      <button class="btn primary-btn" id="loginBtn" style="width:100%;justify-content:center">Login <i class="fas fa-sign-in-alt"></i></button>
+      <p style="font-size:12px;color:#666;margin-top:12px">Only school admin can login here.</p>
+      <p id="loginError" style="color:red;font-size:13px;display:none">Wrong username or password!</p>
+      <p style="margin-top:10px"><a href="#" id="resetAdminLink" style="font-size:12px;color:#d43a4a">Forgot password? Reset Admin</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo"><div class="logo-icon"><img src="images/logo.png" alt="logo"></div><div><h3>MARIAM</h3><p>JUNIOR SCHOOL</p></div></div>
+      <p style="font-size:12px;color:#ccc;margin-bottom:20px">Logged in as: <strong id="loggedUser" style="color:#fff">Admin</strong></p>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" data-page="overview"><i class="fas fa-tachometer-alt"></i> Overview</a>
+        <a href="#" class="sidebar-link" data-page="applications"><i class="fas fa-file-alt"></i> Applications <span class="badge" id="appCount">0</span></a>
+        <a href="#" class="sidebar-link" data-page="payments"><i class="fas fa-money-bill-wave"></i> Payments <span class="badge" id="payCount">0</span></a>
+        <a href="#" class="sidebar-link" data-page="messages"><i class="fas fa-envelope"></i> Messages <span class="badge" id="msgCount">0</span></a>
+        <a href="#" class="sidebar-link" data-page="news"><i class="fas fa-newspaper"></i> Manage News</a>
+        <a href="#" class="sidebar-link" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+      </nav>
+      <button class="btn primary-btn" id="logoutBtn" style="width:100%;justify-content:center;margin-top:20px;background:#d43a4a">Logout <i class="fas fa-sign-out-alt"></i></button>
+      <a href="index.html" class="btn secondary-btn" style="width:100%;justify-content:center;margin-top:10px">View Website</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-page active" id="page-overview">
+        <h2>Welcome Back, <span id="welcomeName">Admin</span> 👋</h2>
+        <p style="color:#666">Here is what's happening at Mariam Junior School today.</p>
+        <div class="admin-stats">
+          <div class="admin-stat"><i class="fas fa-file-alt"></i><div><h3 id="statApps">0</h3><p>Applications</p></div></div>
+          <div class="admin-stat"><i class="fas fa-money-bill-wave"></i><div><h3 id="statPays">0</h3><p>Payments</p></div></div>
+          <div class="admin-stat"><i class="fas fa-envelope"></i><div><h3 id="statMsgs">0</h3><p>Messages</p></div></div>
+          <div class="admin-stat"><i class="fas fa-wallet"></i><div><h3 id="statTotal">UGX 0</h3><p>Total Collected</p></div></div>
+        </div>
+        <div class="admin-card"><h3>Recent Applications</h3><div id="recentApps"><p style="color:#666">No applications yet.</p></div></div>
+        <div class="admin-card"><h3>Recent Payments</h3><div id="recentPays"><p style="color:#666">No payments yet.</p></div></div>
+        <div class="admin-card">
+          <h3>Quick Actions</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a href="admission.html" class="btn primary-btn">View Admission Form</a>
+            <a href="payments.html" class="btn primary-btn" style="background:#ff9900">View Payments Page</a>
+            <a href="news.html" class="btn secondary-btn" style="background:#fff;border:1px solid #1a6b3c;color:#1a6b3c">Add News</a>
+            <button class="btn primary-btn" style="background:#25D366" onclick="window.open('https://wa.me/256752638465','_blank')"><i class="fab fa-whatsapp"></i> Open WhatsApp</button>
+            <button class="btn primary-btn" id="exportBtn" style="background:#ff9900">Export Data (CSV) <i class="fas fa-download"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-page" id="page-applications">
+        <h2>Admission Applications</h2>
+        <div style="display:flex;gap:10px;margin:15px 0;flex-wrap:wrap">
+          <input type="text" id="searchApp" placeholder="Search by child or parent name..." style="flex:1;padding:12px;border:1px solid #ddd;border-radius:10px">
+          <select id="filterClass" style="padding:12px;border:1px solid #ddd;border-radius:10px"><option value="">All Classes</option><option>Baby Class</option><option>Middle Class</option><option>Top Class</option><option>P.1</option><option>P.2</option><option>P.3</option><option>P.4</option><option>P.5</option><option>P.6</option><option>P.7</option></select>
+          <button class="btn primary-btn" id="clearAppsBtn" style="background:#d43a4a">Clear All</button>
+        </div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Child</th><th>Class</th><th>Parent</th><th>Phone</th><th>Date</th><th>Action</th></tr></thead><tbody id="appsTable"></tbody></table></div>
+      </div>
+
+      <div class="admin-page" id="page-payments">
+        <h2>Fee Payments</h2>
+        <div style="display:flex;gap:10px;margin:15px 0;flex-wrap:wrap">
+          <input type="text" id="searchPay" placeholder="Search by pupil or parent..." style="flex:1;padding:12px;border:1px solid #ddd;border-radius:10px">
+          <button class="btn primary-btn" id="clearPaysBtn" style="background:#d43a4a">Clear All</button>
+        </div>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Ref</th><th>Pupil</th><th>Class</th><th>Purpose</th><th>Amount</th><th>Method / Trans ID</th><th>Date</th><th>Action</th></tr></thead><tbody id="payTable"></tbody></table></div>
+      </div>
+
+      <div class="admin-page" id="page-messages">
+        <h2>Contact Messages</h2>
+        <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Action</th></tr></thead><tbody id="msgsTable"></tbody></table></div>
+      </div>
+
+      <div class="admin-page" id="page-news">
+        <h2>Manage News</h2>
+        <div class="admin-card">
+          <h3>Add New News / Event</h3>
+          <input type="text" id="newsTitle" placeholder="News Title" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px">
+          <select id="newsCat" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px"><option>School Event</option><option>Sports</option><option>Academics</option><option>Announcement</option></select>
+          <input type="date" id="newsDate" style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px">
+          <textarea id="newsDesc" rows="3" placeholder="News description..." style="width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px"></textarea>
+          <button class="btn primary-btn" id="addNewsBtn">Add News <i class="fas fa-plus"></i></button>
+        </div>
+        <div class="admin-card"><h3>Saved News</h3><div id="newsList"></div></div>
+      </div>
+
+      <div class="admin-page" id="page-settings">
+        <h2>Settings</h2>
+        <div class="admin-card">
+          <h3>School Info</h3>
+          <label>School Phone</label><input type="text" id="setPhone" value="+256 787 241742 / +256 752 638465" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>MTN MoMo Number</label><input type="text" id="setMtn" value="0787 241 742" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>Airtel Money Number</label><input type="text" id="setAirtel" value="0752 638 465" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>School Email</label><input type="text" id="setEmail" value="mariamjuniorschool@gmail.com" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>WhatsApp Number</label><input type="text" id="setWhats" value="256752638465" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <button class="btn primary-btn" id="saveSettingsBtn">Save Settings</button>
+        </div>
+        <div class="admin-card">
+          <h3>Change Admin Username & Password</h3>
+          <label>Current Username</label><input type="text" id="currentUserDisplay" readonly style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px;background:#f9f9f9">
+          <label>New Username</label><input type="text" id="newUsername" placeholder="Leave blank to keep current" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>Current Password *</label><input type="password" id="currentPass" placeholder="Enter current password to confirm" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>New Password</label><input type="password" id="newPass" placeholder="New Password (min 6 chars)" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <label>Confirm New Password</label><input type="password" id="newPass2" placeholder="Confirm new password" style="width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ddd;border-radius:10px">
+          <button class="btn primary-btn" id="changePassBtn">Update Username & Password</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const loginScreen = document.getElementById("loginScreen");
+  const dashboard = document.getElementById("dashboard");
+
+  function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  async function hashPass(pass) {
+    const enc = new TextEncoder().encode(pass);
+    const buf = await crypto.subtle.digest("SHA-256", enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function getAdmin() {
+    try { return JSON.parse(localStorage.getItem("mariam_admin_account") || "null"); } catch(e){ return null; }
+  }
+
+  function showDashboard() {
+    loginScreen.style.display = "none";
+    dashboard.style.display = "block";
+    const admin = getAdmin();
+    if (admin) {
+      document.getElementById("loggedUser").textContent = admin.user;
+      document.getElementById("welcomeName").textContent = admin.user;
+      document.getElementById("currentUserDisplay").value = admin.user;
+    }
+    loadDashboard();
+  }
+
+  function checkSetup() {
+    const admin = getAdmin();
+    if (!admin) {
+      document.getElementById("setupBox").style.display = "block";
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("loginSubtitle").textContent = "Create Your Admin Account";
+    } else {
+      document.getElementById("setupBox").style.display = "none";
+      document.getElementById("loginBox").style.display = "block";
+      document.getElementById("loginSubtitle").textContent = "Admin Dashboard Login";
+    }
+    if (localStorage.getItem("mariam_admin") === "logged" && admin) {
+      showDashboard();
+    }
+  }
+
+  // CREATE ADMIN
+  document.getElementById("createAdminBtn").addEventListener("click", async () => {
+    const user = document.getElementById("newAdminUser").value.trim();
+    const p1 = document.getElementById("newAdminPass").value;
+    const p2 = document.getElementById("newAdminPass2").value;
+    if (user.length < 3) { alert("Username must be at least 3 characters"); return; }
+    if (p1.length < 6) { alert("Password must be at least 6 characters"); return; }
+    if (p1 !== p2) { alert("Passwords do not match!"); return; }
+    const hash = await hashPass(p1);
+    localStorage.setItem("mariam_admin_account", JSON.stringify({ user, passHash: hash, created: new Date().toLocaleString() }));
+    alert("Admin account created! Username: " + user + " - Now login.");
+    document.getElementById("newAdminUser").value = "";
+    document.getElementById("newAdminPass").value = "";
+    document.getElementById("newAdminPass2").value = "";
+    checkSetup();
+  });
+
+  // LOGIN - ONLY ONE LISTENER
+  async function doLogin() {
+    const user = document.getElementById("adminUser").value.trim();
+    const pass = document.getElementById("adminPass").value;
+    const admin = getAdmin();
+    if (!admin && user === "admin" && pass === "mariam123") {
+      localStorage.setItem("mariam_admin", "logged");
+      showDashboard();
+      return;
+    }
+    if (!admin) { alert("No admin account found. Please create one first."); return; }
+    const hash = await hashPass(pass);
+    if (user === admin.user && hash === admin.passHash) {
+      admin.lastLogin = new Date().toLocaleString();
+      localStorage.setItem("mariam_admin_account", JSON.stringify(admin));
+      localStorage.setItem("mariam_admin", "logged");
+      showDashboard();
+    } else {
+      document.getElementById("loginError").style.display = "block";
+    }
+  }
+  document.getElementById("loginBtn").addEventListener("click", doLogin);
+  document.getElementById("adminPass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+  document.getElementById("adminUser").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+
+  // RESET
+  document.getElementById("resetAdminLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    if (confirm("Delete current admin account and create a new one?")) {
+      localStorage.removeItem("mariam_admin_account");
+      localStorage.removeItem("mariam_admin");
+      checkSetup();
+    }
+  });
+
+  // LOGOUT - ONLY ONE LISTENER
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem("mariam_admin");
+    location.reload();
+  });
+
+  // SIDEBAR
+  document.querySelectorAll(".sidebar-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.querySelectorAll(".sidebar-link").forEach(l => l.classList.remove("active"));
+      link.classList.add("active");
+      document.querySelectorAll(".admin-page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + link.dataset.page).classList.add("active");
+    });
+  });
+
+  function loadDashboard() {
+    const apps = JSON.parse(localStorage.getItem("mariam_apps") || "[]");
+    const pays = JSON.parse(localStorage.getItem("mariam_payments") || "[]");
+    const msgs = JSON.parse(localStorage.getItem("mariam_msgs") || "[]");
+    const news = JSON.parse(localStorage.getItem("mariam_news") || "[]");
+    const total = pays.reduce((sum, p) => sum + (parseInt(p.amount) || 0), 0);
+
+    document.getElementById("appCount").textContent = apps.length;
+    document.getElementById("payCount").textContent = pays.length;
+    document.getElementById("msgCount").textContent = msgs.length;
+    document.getElementById("statApps").textContent = apps.length;
+    document.getElementById("statPays").textContent = pays.length;
+    document.getElementById("statMsgs").textContent = msgs.length;
+    document.getElementById("statTotal").textContent = "UGX " + total.toLocaleString();
+
+    const appsTable = document.getElementById("appsTable");
+    appsTable.innerHTML = apps.length ? "" : '<tr><td colspan="6" style="text-align:center;color:#666">No applications yet. Try submitting a test admission.</td></tr>';
+    apps.forEach((a, i) => {
+      appsTable.innerHTML += `<tr><td><strong>${esc(a.childName)}</strong><br><small>${esc(a.gender)} • ${esc(a.dob)}</small></td><td>${esc(a.classApply)}</td><td>${esc(a.parentName)}</td><td>${esc(a.parentPhone)}</td><td>${esc(a.date)}</td><td><button class="btn primary-btn" style="padding:6px 12px;background:#d43a4a" onclick="deleteApp(${i})">Delete</button></td></tr>`;
+    });
+
+    document.getElementById("recentApps").innerHTML = apps.slice(-3).reverse().map(a => `<p><strong>${esc(a.childName)}</strong> - ${esc(a.classApply)} - ${esc(a.parentName)} (${esc(a.date)})</p>`).join("") || "<p style='color:#666'>No applications yet.</p>";
+
+    const payTable = document.getElementById("payTable");
+    payTable.innerHTML = pays.length ? "" : '<tr><td colspan="8" style="text-align:center;color:#666">No payments yet.</td></tr>';
+    pays.forEach((p, i) => {
+      payTable.innerHTML += `<tr><td><strong>${esc(p.ref)}</strong></td><td>${esc(p.pupil)}</td><td>${esc(p.class)}</td><td>${esc(p.purpose)}</td><td><strong>UGX ${parseInt(p.amount || 0).toLocaleString()}</strong></td><td>${esc(p.method)}<br><small>${esc(p.transId)}</small></td><td>${esc(p.date)}</td><td><button class="btn primary-btn" style="padding:6px 12px;background:#d43a4a" onclick="deletePay(${i})">Delete</button></td></tr>`;
+    });
+    document.getElementById("recentPays").innerHTML = pays.slice(-3).reverse().map(p => `<p><strong>${esc(p.pupil)}</strong> - ${esc(p.purpose)} - UGX ${parseInt(p.amount || 0).toLocaleString()} (${esc(p.method)})</p>`).join("") || "<p style='color:#666'>No payments yet.</p>";
+
+    const msgsTable = document.getElementById("msgsTable");
+    msgsTable.innerHTML = msgs.length ? "" : '<tr><td colspan="6" style="text-align:center;color:#666">No messages yet.</td></tr>';
+    msgs.forEach((m, i) => {
+      msgsTable.innerHTML += `<tr><td>${esc(m.name)}</td><td>${esc(m.email)}</td><td>${esc(m.subject)}</td><td>${esc((m.message || "").substring(0,60))}...</td><td>${esc(m.date)}</td><td><button class="btn primary-btn" style="padding:6px 12px;background:#d43a4a" onclick="deleteMsg(${i})">Delete</button></td></tr>`;
+    });
+
+    document.getElementById("newsList").innerHTML = news.length ? news.map((n, i) => `<div style="border-bottom:1px solid #eee;padding:10px 0;display:flex;justify-content:space-between;gap:10px"><div><strong>${esc(n.title)}</strong> - ${esc(n.cat)} - ${esc(n.date)}<br><small>${esc(n.desc)}</small></div><button class="btn primary-btn" style="padding:6px 12px;background:#d43a4a;flex-shrink:0" onclick="deleteNews(${i})">Delete</button></div>`).join("") : "<p style='color:#666'>No news added yet.</p>";
+  }
+
+  window.deleteApp = (i) => { let a = JSON.parse(localStorage.getItem("mariam_apps")||"[]"); a.splice(i,1); localStorage.setItem("mariam_apps", JSON.stringify(a)); loadDashboard(); };
+  window.deletePay = (i) => { let p = JSON.parse(localStorage.getItem("mariam_payments")||"[]"); p.splice(i,1); localStorage.setItem("mariam_payments", JSON.stringify(p)); loadDashboard(); };
+  window.deleteMsg = (i) => { let m = JSON.parse(localStorage.getItem("mariam_msgs")||"[]"); m.splice(i,1); localStorage.setItem("mariam_msgs", JSON.stringify(m)); loadDashboard(); };
+  window.deleteNews = (i) => { let n = JSON.parse(localStorage.getItem("mariam_news")||"[]"); n.splice(i,1); localStorage.setItem("mariam_news", JSON.stringify(n)); loadDashboard(); };
+
+  document.getElementById("searchApp")?.addEventListener("input", (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll("#appsTable tr").forEach(row => row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none");
+  });
+  document.getElementById("searchPay")?.addEventListener("input", (e) => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll("#payTable tr").forEach(row => row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none");
+  });
+  document.getElementById("filterClass")?.addEventListener("change", (e) => {
+    const v = e.target.value;
+    document.querySelectorAll("#appsTable tr").forEach(row => row.style.display = (!v || row.textContent.includes(v)) ? "" : "none");
+  });
+  document.getElementById("clearAppsBtn")?.addEventListener("click", () => { if(confirm("Delete all applications?")){ localStorage.removeItem("mariam_apps"); loadDashboard(); } });
+  document.getElementById("clearPaysBtn")?.addEventListener("click", () => { if(confirm("Delete all payments?")){ localStorage.removeItem("mariam_payments"); loadDashboard(); } });
+
+  document.getElementById("addNewsBtn")?.addEventListener("click", () => {
+    const title = document.getElementById("newsTitle").value.trim();
+    const cat = document.getElementById("newsCat").value;
+    const date = document.getElementById("newsDate").value;
+    const desc = document.getElementById("newsDesc").value.trim();
+    if(!title || !date || !desc){ alert("Fill all news fields"); return; }
+    let news = JSON.parse(localStorage.getItem("mariam_news")||"[]");
+    news.push({title, cat, date, desc});
+    localStorage.setItem("mariam_news", JSON.stringify(news));
+    alert("News added!");
+    document.getElementById("newsTitle").value = ""; document.getElementById("newsDesc").value = "";
+    loadDashboard();
+  });
+
+  document.getElementById("exportBtn")?.addEventListener("click", () => {
+    const apps = JSON.parse(localStorage.getItem("mariam_apps")||"[]");
+    const pays = JSON.parse(localStorage.getItem("mariam_payments")||"[]");
+    if(!apps.length && !pays.length){ alert("No data to export"); return; }
+    let csv = "TYPE,Name,Class,Purpose,Amount,Phone,Date\n";
+    apps.forEach(a => csv += `"Application","${a.childName}","${a.classApply}","Admission","","${a.parentPhone}","${a.date}"\n`);
+    pays.forEach(p => csv += `"Payment","${p.pupil}","${p.class}","${p.purpose}","${p.amount}","${p.phone}","${p.date}"\n`);
+    const blob = new Blob([csv], {type:"text/csv"});
+    const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "mariam-school-data.csv"; link.click();
+  });
+
+  document.getElementById("saveSettingsBtn")?.addEventListener("click", () => {
+    const s = {
+      phone: document.getElementById("setPhone").value,
+      mtn: document.getElementById("setMtn").value,
+      airtel: document.getElementById("setAirtel").value,
+      email: document.getElementById("setEmail").value,
+      whatsapp: document.getElementById("setWhats").value
+    };
+    localStorage.setItem("mariam_settings", JSON.stringify(s));
+    alert("Settings saved!");
+  });
+
+  // CHANGE USERNAME + PASSWORD - NOW USES HASH
+  document.getElementById("changePassBtn")?.addEventListener("click", async () => {
+    const admin = getAdmin();
+    if (!admin) { alert("No admin account found. Create one first."); return; }
+    const currentPass = document.getElementById("currentPass").value;
+    const newUser = document.getElementById("newUsername").value.trim();
+    const newPass = document.getElementById("newPass").value;
+    const newPass2 = document.getElementById("newPass2").value;
+
+    if (!currentPass) { alert("Enter your current password to confirm"); return; }
+    const currentHash = await hashPass(currentPass);
+    if (currentHash !== admin.passHash) { alert("Current password is wrong!"); return; }
+
+    if (newUser) {
+      if (newUser.length < 3) { alert("New username must be at least 3 characters"); return; }
+      admin.user = newUser;
+    }
+    if (newPass) {
+      if (newPass.length < 6) { alert("New password must be at least 6 characters"); return; }
+      if (newPass !== newPass2) { alert("New passwords do not match!"); return; }
+      admin.passHash = await hashPass(newPass);
+    }
+    if (!newUser && !newPass) { alert("Enter a new username or new password to change"); return; }
+
+    localStorage.setItem("mariam_admin_account", JSON.stringify(admin));
+    alert("Username / Password updated! Username is now: " + admin.user);
+    document.getElementById("currentPass").value = "";
+    document.getElementById("newUsername").value = "";
+    document.getElementById("newPass").value = "";
+    document.getElementById("newPass2").value = "";
+    document.getElementById("loggedUser").textContent = admin.user;
+    document.getElementById("welcomeName").textContent = admin.user;
+    document.getElementById("currentUserDisplay").value = admin.user;
+  });
+
+  checkSetup();
+});
+</script>
+</body>
+</html>

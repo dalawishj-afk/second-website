@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay School Fees - Mariam Junior School - Zirobwe</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.payment-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:35px;align-items:start}
+.payment-form-wrap h2{font-size:28px}
+.pay-steps{display:flex;gap:15px;margin:18px 0 25px;flex-wrap:wrap}
+.pay-steps div{display:flex;align-items:center;gap:10px;background:#f8fbf9;padding:10px 14px;border-radius:50px;font-size:13px}
+.pay-steps span{background:#1a6b3c;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.payment-form{background:#fff;border:1px solid #eee;padding:28px;border-radius:16px}
+.payment-form h3{font-size:16px;color:#1a6b3c;margin:20px 0 14px;padding-bottom:8px;border-bottom:1px solid #eee}
+.quick-amounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick-amounts button{padding:8px 14px;border:1px solid #ddd;background:#fff;border-radius:50px;cursor:pointer;font-size:13px}
+.quick-amounts button:hover{background:#1a6b3c;color:#fff;border-color:#1a6b3c}
+.pay-methods{display:flex;flex-direction:column;gap:12px}
+.pay-method{cursor:pointer}
+.pay-method input{display:none}
+.pay-method-inner{display:flex;align-items:center;gap:14px;border:2px solid #eee;padding:14px;border-radius:12px;transition:.2s}
+.pay-method input:checked + .pay-method-inner{border-color:#1a6b3c;background:#f0f9f3}
+.pay-method-inner i{margin-left:auto;color:#1a6b3c;opacity:0;font-size:20px}
+.pay-method input:checked + .pay-method-inner i{opacity:1}
+.pay-logo{min-width:62px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.pay-method-inner strong{font-size:15px}
+.pay-method-inner p{font-size:13px;color:#666}
+.pay-instructions{background:#fff8e1;padding:14px;border-radius:10px;font-size:13px;line-height:1.7;margin:15px 0;border-left:4px solid #ff9900}
+.payment-summary{background:#1a6b3c;color:#fff;padding:26px;border-radius:16px}
+.payment-summary h3{margin-bottom:16px;font-size:18px}
+.summary-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px}
+.summary-row.total{border:none;font-size:16px;padding-top:16px}
+.why-pay div{text-align:center}
+.why-pay i{font-size:28px;color:#1a6b3c;display:block;margin-bottom:8px}
+.why-pay p{font-size:13px;color:#666}
+.success-msg{background:#e8f5ee;color:#1a6b3c;padding:12px;border-radius:10px;text-align:center;margin-top:15px;font-weight:600}
+.form-check{display:flex;gap:10px;align-items:center;margin:15px 0;font-size:14px}
+@media(max-width:900px){.payment-grid{grid-template-columns:1fr}.why-pay{grid-template-columns:1fr !important}}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="container top-content"><div><i class="fas fa-phone"></i> +256 787 241742 / +256 752 638465 <span>|</span> <i class="fas fa-envelope"></i> mariamjuniorschool@gmail.com</div></div></div>
+
+<header class="header">
+  <div class="container nav-content">
+    <div class="logo"><div class="logo-icon"><img width="70" src="images/logo.png" alt="logo"></div><div><h1>MARIAM</h1><p>JUNIOR SCHOOL <span>ZIROBWE</span></p></div></div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a><a href="index.html#about">About</a><a href="admission.html">Admissions</a><a href="gallery.html">Gallery</a><a href="teachers.html">Teachers</a><a href="news.html">News</a><a href="payments.html" class="active">Pay Fees</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="admission.html" class="apply-btn">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section class="page-hero"><div class="container"><h2>Pay School Fees Online</h2><p>Safe • Fast • MTN MoMo • Airtel Money • Bank</p></div></section>
+
+<section class="section">
+  <div class="container payment-grid">
+    <div class="payment-form-wrap">
+      <span class="section-label">SCHOOL FEES PAYMENT</span>
+      <h2 style="font-size:28px;margin:10px 0">Pay In 3 Easy Steps</h2>
+      <div class="pay-steps">
+        <div><span>1</span><p>Fill pupil details & amount</p></div>
+        <div><span>2</span><p>Choose MTN, Airtel or Bank</p></div>
+        <div><span>3</span><p>Pay & confirm on WhatsApp</p></div>
+      </div>
+
+      <form id="paymentForm" class="payment-form">
+        <h3>Pupil Information</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Pupil Full Name *</label><input type="text" id="pupilName" placeholder="e.g. Aisha Nakato" required></div>
+          <div class="form-group"><label>Class *</label><select id="pupilClass" required><option value="">Select Class</option><option>Baby Class</option><option>Middle Class</option><option>Top Class</option><option>P.1</option><option>P.2</option><option>P.3</option><option>P.4</option><option>P.5</option><option>P.6</option><option>P.7</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Parent Name *</label><input type="text" id="payerName" placeholder="Parent name" required></div>
+          <div class="form-group"><label>Parent Phone *</label><input type="tel" id="payerPhone" placeholder="+256 7XX XXX XXX" required></div>
+        </div>
+
+        <h3>Payment Details</h3>
+        <div class="form-group"><label>What are you paying for? *</label>
+          <select id="payPurpose" required>
+            <option value="">Select...</option>
+            <option value="School Fees - Term 1">School Fees - Term 1</option>
+            <option value="School Fees - Term 2">School Fees - Term 2</option>
+            <option value="School Fees - Term 3">School Fees - Term 3</option>
+            <option value="Admission Fee">Admission Fee</option>
+            <option value="Uniform">Uniform</option>
+            <option value="Lunch / Meals">Lunch / Meals</option>
+            <option value="Transport">Transport</option>
+            <option value="Exams / Assessment">Exams / Assessment</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group"><label>Amount (UGX) *</label>
+          <input type="number" id="payAmount" placeholder="e.g. 150000" required min="1000">
+          <div class="quick-amounts">
+            <button type="button" data-amt="50000">50,000</button>
+            <button type="button" data-amt="100000">100,000</button>
+            <button type="button" data-amt="150000">150,000</button>
+            <button type="button" data-amt="200000">200,000</button>
+            <button type="button" data-amt="300000">300,000</button>
+          </div>
+        </div>
+
+        <h3>Choose Payment Method *</h3>
+        <div class="pay-methods">
+          <label class="pay-method mtn">
+            <input type="radio" name="payMethod" value="MTN MoMo" checked>
+            <div class="pay-method-inner"><span class="pay-logo" style="background:#FFCC00;color:#000">MTN</span><div><strong>MTN MoMo</strong><p>0787 241 742</p></div><i class="fas fa-check-circle"></i></div>
+          </label>
+          <label class="pay-method airtel">
+            <input type="radio" name="payMethod" value="Airtel Money">
+            <div class="pay-method-inner"><span class="pay-logo" style="background:#E40000;color:#fff">airtel</span><div><strong>Airtel Money</strong><p>0752 638 465</p></div><i class="fas fa-check-circle"></i></div>
+          </label>
+          <label class="pay-method bank">
+            <input type="radio" name="payMethod" value="Bank Transfer">
+            <div class="pay-method-inner"><span class="pay-logo" style="background:#1a6b3c;color:#fff"><i class="fas fa-university"></i></span><div><strong>Bank Transfer</strong><p>Centenary Bank</p></div><i class="fas fa-check-circle"></i></div>
+          </label>
+        </div>
+
+        <div id="payInstructions" class="pay-instructions"></div>
+
+        <div class="form-group"><label>Transaction ID / Reference (after you pay)</label><input type="text" id="transId" placeholder="e.g. 1234567890 - from MoMo SMS"></div>
+
+        <div class="form-check"><input type="checkbox" id="agreePay" required><label for="agreePay">I confirm the details above are correct.</label></div>
+
+        <button type="submit" class="btn primary-btn" style="width:100%;justify-content:center">I Have Paid - Confirm on WhatsApp <i class="fab fa-whatsapp"></i></button>
+        <button type="button" id="downloadReceiptBtn" class="btn secondary-btn" style="width:100%;justify-content:center;margin-top:10px;border:1px solid #1a6b3c;color:#1a6b3c;background:#fff;display:none">Download Receipt (PDF) <i class="fas fa-file-pdf"></i></button>
+        <p id="paySuccess" class="success-msg" style="display:none"></p>
+      </form>
+    </div>
+
+    <div>
+      <div class="payment-summary">
+        <h3>Payment Summary</h3>
+        <div class="summary-row"><span>Pupil:</span><strong id="sumPupil">-</strong></div>
+        <div class="summary-row"><span>Class:</span><strong id="sumClass">-</strong></div>
+        <div class="summary-row"><span>Purpose:</span><strong id="sumPurpose">-</strong></div>
+        <div class="summary-row"><span>Method:</span><strong id="sumMethod">MTN MoMo</strong></div>
+        <div class="summary-row total"><span>Total to Pay:</span><strong id="sumTotal">UGX 0</strong></div>
+        <p style="font-size:12px;color:#666;margin-top:10px">No extra charges. Keep your MoMo SMS as proof.</p>
+      </div>
+
+      <div class="info-box">
+        <h3><i class="fas fa-shield-alt"></i> How To Pay - MTN MoMo</h3>
+        <ol style="font-size:14px;line-height:1.8;padding-left:18px">
+          <li>Dial <strong>*165#</strong></li>
+          <li>Select <strong>Send Money</strong></li>
+          <li>Enter <strong>0787 241 742</strong></li>
+          <li>Enter Amount</li>
+          <li>Enter PIN to confirm</li>
+          <li>Copy Transaction ID & paste above</li>
+        </ol>
+      </div>
+
+      <div class="info-box">
+        <h3><i class="fas fa-shield-alt"></i> How To Pay - Airtel Money</h3>
+        <ol style="font-size:14px;line-height:1.8;padding-left:18px">
+          <li>Dial <strong>*185#</strong></li>
+          <li>Select <strong>Send Money</strong></li>
+          <li>Enter <strong>0752 638 465</strong></li>
+          <li>Enter Amount & PIN</li>
+          <li>Copy Transaction ID & paste above</li>
+        </ol>
+      </div>
+
+      <div class="info-box" style="background:#fff3e0">
+        <h3><i class="fas fa-phone"></i> Need Help?</h3>
+        <p>Call Bursar: <strong>+256 787 241742 / +256 752 638465</strong></p>
+        <a href="https://wa.me/256752638465?text=Hello%2C%20I%20need%20help%20with%20school%20fees%20payment" target="_blank" class="btn primary-btn" style="background:#25D366;margin-top:10px"><i class="fab fa-whatsapp"></i> Chat Bursar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="admin-card"><h3>Why Pay Online?</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px" class="why-pay"><div><i class="fas fa-bolt"></i><strong>Instant</strong><p>No travelling to school</p></div><div><i class="fas fa-shield-alt"></i><strong>Safe</strong><p>Receipt on WhatsApp</p></div><div><i class="fas fa-receipt"></i><strong>Proof</strong><p>Downloadable receipt</p></div></div></div>
+  </div>
+</section>
+
+<div id="receiptArea" style="display:none">
+  <div style="text-align:center;border-bottom:3px solid #1a6b3c;padding-bottom:12px">
+    <h1 style="color:#1a6b3c;margin:0">MARIAM JUNIOR SCHOOL</h1>
+    <p>ZIROBWE • Tel: +256 787 241742 / +256 752 638465</p>
+    <h2>PAYMENT RECEIPT</h2>
+  </div>
+  <div id="receiptContent" style="line-height:2;font-size:15px;margin-top:15px"></div>
+  <div style="margin-top:30px;display:flex;justify-content:space-between"><div>Bursar Signature: __________</div><div>Stamp: __________</div></div>
+</div>
+
+<footer class="footer"><div class="footer-bottom"><div class="container"><p>&copy; <span id="year"></span> Mariam Junior School - Zirobwe. All Rights Reserved.</p></div></div></footer>
+<a href="https://wa.me/256752638465?text=Hello%20Mariam%20Junior%20School" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat with us</span></a>
+<a href="#" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("paymentForm");
+  if (!form) return;
+
+  const pupilName = document.getElementById("pupilName");
+  const pupilClass = document.getElementById("pupilClass");
+  const payPurpose = document.getElementById("payPurpose");
+  const payAmount = document.getElementById("payAmount");
+  const transId = document.getElementById("transId");
+  const instructions = document.getElementById("payInstructions");
+
+  // 1. AUTO-FILL FROM ADMISSION PAGE - MOVED TO TOP, RUNS ON LOAD
+  const prefill = JSON.parse(localStorage.getItem("mariam_pay_prefill") || "null");
+  const urlParams = new URLSearchParams(window.location.search);
+  if (prefill) {
+    if (prefill.pupil) pupilName.value = prefill.pupil;
+    if (prefill.pupilClass) pupilClass.value = prefill.pupilClass;
+    if (prefill.payer) document.getElementById("payerName").value = prefill.payer;
+    if (prefill.phone) document.getElementById("payerPhone").value = prefill.phone;
+  }
+  if (urlParams.get("purpose")) {
+    payPurpose.value = urlParams.get("purpose");
+  }
+  if (urlParams.get("purpose") === "Admission Fee" && !payAmount.value) {
+    payAmount.value = "50000";
+  }
+
+  // Quick amounts
+  document.querySelectorAll(".quick-amounts button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      payAmount.value = btn.dataset.amt;
+      updateSummary();
+    });
+  });
+
+  // Instructions per method - FIXED SYNTAX
+  const methodInstructions = {
+    "MTN MoMo": `<strong style="color:#b89600">MTN MoMo - 0787 241 742 (Mariam Junior School)</strong><br>Dial <b>*165#</b> → Send Money → 0787 241 742 → Enter Amount → PIN → Copy Transaction ID.`,
+    "Airtel Money": `<strong style="color:#d40000">Airtel Money - 0752 638 465 (Mariam Junior School)</strong><br>Dial <b>*185#</b> → Send Money → 0752 638 465 → Enter Amount → PIN → Copy Transaction ID.`,
+    "Bank Transfer": `<strong style="color:#1a6b3c">Centenary Bank - Mariam Junior School</strong><br>Account Name: <b>Mariam Junior School</b><br>Account No: <b>XXXXXXXXXX</b> &nbsp; Branch: <b>Zirobwe / Luweero</b><br>Use Pupil Name as Reference.`
+  };
+
+  function updateInstructions() {
+    const method = document.querySelector('input[name="payMethod"]:checked').value;
+    instructions.innerHTML = methodInstructions[method];
+    document.getElementById("sumMethod").textContent = method;
+  }
+  document.querySelectorAll('input[name="payMethod"]').forEach(r => r.addEventListener("change", updateInstructions));
+  updateInstructions();
+
+  // Live summary
+  function updateSummary() {
+    document.getElementById("sumPupil").textContent = pupilName.value || "-";
+    document.getElementById("sumClass").textContent = pupilClass.value || "-";
+    document.getElementById("sumPurpose").textContent = payPurpose.value || "-";
+    const amt = parseInt(payAmount.value) || 0;
+    document.getElementById("sumTotal").textContent = "UGX " + amt.toLocaleString();
+  }
+  [pupilName, pupilClass, payPurpose, payAmount].forEach(el => el.addEventListener("input", updateSummary));
+  updateSummary();
+
+  // Submit -> Save + WhatsApp + Receipt
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const payerName = document.getElementById("payerName").value.trim();
+    const payerPhone = document.getElementById("payerPhone").value.trim();
+    const method = document.querySelector('input[name="payMethod"]:checked').value;
+    const amount = payAmount.value.trim();
+    const ref = "MJS-" + Date.now().toString().slice(-6);
+
+    if (!pupilName.value.trim() || !pupilClass.value || !payerName || !payerPhone || !payPurpose.value || !amount) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
+    // Save to Admin Dashboard
+    let payments = JSON.parse(localStorage.getItem("mariam_payments") || "[]");
+    const data = {
+      ref, pupil: pupilName.value.trim(), class: pupilClass.value,
+      payer: payerName, phone: payerPhone, purpose: payPurpose.value,
+      amount, method, transId: transId.value.trim() || "Not provided",
+      date: new Date().toLocaleString()
+    };
+    payments.push(data);
+    localStorage.setItem("mariam_payments", JSON.stringify(payments));
+
+    // WhatsApp message to Bursar - NOW TO 0752 638 465
+    const text =
+`Hello Mariam Junior School,
+I have paid school fees.
+
+*PAYMENT CONFIRMATION*
+Receipt Ref: ${ref}
+Pupil Name: ${data.pupil}
+Class: ${data.class}
+Purpose: ${data.purpose}
+Amount: UGX ${parseInt(amount).toLocaleString()}
+Payment Method: ${method}
+Transaction ID: ${data.transId}
+Parent Name: ${payerName}
+Parent Phone: ${payerPhone}
+Date: ${data.date}
+
+Please confirm receipt. Thank you!`;
+
+    window.open(`https://wa.me/256752638465?text=${encodeURIComponent(text)}`, "_blank");
+
+    const success = document.getElementById("paySuccess");
+    success.style.display = "block";
+    success.innerHTML = `✅ Payment recorded! Ref: <b>${ref}</b>. WhatsApp opened - press SEND. You can now download your receipt.`;
+    document.getElementById("downloadReceiptBtn").style.display = "flex";
+    window.lastPayment = data;
+  });
+
+  // Download Receipt PDF
+  document.getElementById("downloadReceiptBtn").addEventListener("click", () => {
+    const d = window.lastPayment;
+    if (!d) { alert("Please submit payment first"); return; }
+    document.getElementById("receiptContent").innerHTML = `
+      <strong>Receipt Ref:</strong> ${d.ref}<br>
+      <strong>Date:</strong> ${d.date}<br>
+      <strong>Pupil Name:</strong> ${d.pupil}<br>
+      <strong>Class:</strong> ${d.class}<br>
+      <strong>Parent:</strong> ${d.payer} (${d.phone})<br>
+      <strong>Purpose:</strong> ${d.purpose}<br>
+      <strong>Payment Method:</strong> ${d.method}<br>
+      <strong>Transaction ID:</strong> ${d.transId}<br>
+      <strong>Amount Paid:</strong> <span style="font-size:20px;color:#1a6b3c">UGX ${parseInt(d.amount).toLocaleString()}</span><br>
+      <strong>Status:</strong> <span style="color:green">✓ RECEIVED - Pending Verification</span>
+    `;
+    const area = document.getElementById("receiptArea");
+    area.style.display = "block";
+    let style = document.createElement("style");
+    style.id = "receiptPrintStyle";
+    style.innerHTML = `@media print{ body *{visibility:hidden} #receiptArea, #receiptArea *{visibility:visible} #receiptArea{position:absolute;left:0;top:0;width:100%;padding:20px;display:block !important} }`;
+    document.head.appendChild(style);
+    window.print();
+    setTimeout(() => { area.style.display = "none"; document.getElementById("receiptPrintStyle")?.remove(); }, 500);
+    alert("Choose 'Save as PDF' to download your receipt.");
+  });
+});
+</script>
+</body>
+</html>

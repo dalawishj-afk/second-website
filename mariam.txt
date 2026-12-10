@@ -1,0 +1,4 @@
+User name: admin
+password: dalawish
+
+steps of uploading on Github

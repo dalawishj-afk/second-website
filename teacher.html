@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Teachers - Mariam Junior School - Zirobwe</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.headteacher-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+.headteacher-img{position:relative;border-radius:18px;overflow:hidden;height:420px;background:#eee}
+.headteacher-img img{width:100%;height:100%;object-fit:cover}
+.headteacher-badge{position:absolute;bottom:18px;left:18px;background:#fff;padding:14px 20px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.headteacher-badge strong{display:block;color:#1a6b3c}
+.headteacher-badge span{font-size:13px;color:#666}
+.filter-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter-btn{padding:10px 22px;border:1px solid #ddd;background:#fff;border-radius:50px;cursor:pointer;font-weight:600}
+.filter-btn.active,.filter-btn:hover{background:#1a6b3c;color:#fff;border-color:#1a6b3c}
+.teachers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.teacher-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;transition:.3s;text-align:center}
+.teacher-card:hover{transform:translateY(-6px);box-shadow:0 15px 30px rgba(0,0,0,.1)}
+.teacher-img{position:relative;height:260px;overflow:hidden;background:#eee}
+.teacher-img img{width:100%;height:100%;object-fit:cover}
+.teacher-subject{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#ff9900;color:#fff;font-size:12px;font-weight:600;padding:6px 14px;border-radius:50px;white-space:nowrap}
+.teacher-info{padding:20px 15px}
+.teacher-info h3{font-size:17px}
+.teacher-info p{font-size:13px;color:#666;margin:5px 0 12px}
+.teacher-socials{display:flex;justify-content:center;gap:10px}
+.teacher-socials a{width:34px;height:34px;background:#e8f5ee;color:#1a6b3c;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
+.teacher-socials a:hover{background:#1a6b3c;color:#fff}
+.whatsapp-float{position:fixed;bottom:25px;left:25px;width:58px;height:58px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 25px rgba(37,211,102,.5);z-index:999;animation:pulse-whatsapp 2s infinite}
+.whatsapp-float:hover{background:#1eb856;transform:scale(1.08)}
+.whatsapp-tooltip{position:absolute;left:68px;top:50%;transform:translateY(-50%);background:#333;color:#fff;font-size:13px;padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;visibility:hidden;transition:.3s}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1;visibility:visible}
+@keyframes pulse-whatsapp{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:900px){
+  .teachers-grid{grid-template-columns:repeat(2,1fr)}
+  .headteacher-grid{grid-template-columns:1fr}
+  .headteacher-img{height:340px}
+}
+@media(max-width:550px){.teachers-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="container top-content"><div><i class="fas fa-phone"></i> +256 787 241742 / +256 752 638465 <span>|</span> <i class="fas fa-envelope"></i> mariamjuniorschool@gmail.com</div><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div></div>
+
+<header class="header">
+  <div class="container nav-content">
+    <div class="logo"><div class="logo-icon"><img width="70" src="images/logo.png" alt="logo"></div><div><h1>MARIAM</h1><p>JUNIOR SCHOOL <span>ZIROBWE</span></p></div></div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#academics">Academics</a>
+      <a href="admission.html">Admissions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="teachers.html" class="active">Teachers</a>
+      <a href="news.html">News</a>
+      <a href="payments.html">Pay Fees</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="admission.html" class="apply-btn">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section class="page-hero"><div class="container"><h2>Meet Our Teachers</h2><p>Home / Teachers</p></div></section>
+
+<!-- HEAD TEACHER -->
+<section class="section" style="padding-bottom:0">
+  <div class="container headteacher-grid">
+    <div class="headteacher-img"><img src="images/headteacher.jpg" alt="Head Teacher" onerror="this.src='images/Mariam 1.jpg'"><div class="headteacher-badge"><strong>Head Teacher</strong><span>Hajjat Shakirah Siraje</span></div></div>
+    <div>
+      <span class="section-label">MESSAGE FROM HEAD TEACHER</span>
+      <h2 style="font-size:32px;margin:12px 0">Welcome To Our <span style="color:#1a6b3c">School Family</span></h2>
+      <p style="color:#666">At Mariam Junior School, we believe every child is special. Our teachers do not just teach lessons — they build confidence, discipline and good character in every learner.</p>
+      <p style="color:#666;margin-top:10px">We work closely with parents to make sure your child feels safe, loved and motivated to succeed. Welcome to a school where your child will thrive.</p>
+      <p style="margin-top:18px"><strong>— Head Teacher</strong><br><span style="color:#666;font-size:14px">Mariam Junior School - Zirobwe</span></p>
+      <a href="admission.html" class="btn primary-btn" style="margin-top:18px">Join Our School <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS GRID -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">OUR STAFF</span><h2>Dedicated & <span>Qualified Teachers</span></h2><p>Meet the caring team that guides your children every day.</p></div>
+
+    <div class="filter-btns">
+      <button class="filter-btn active" data-filter="all">All Teachers</button>
+      <button class="filter-btn" data-filter="nursery">Nursery</button>
+      <button class="filter-btn" data-filter="lower">Lower Primary</button>
+      <button class="filter-btn" data-filter="upper">Upper Primary</button>
+      <button class="filter-btn" data-filter="admin">Admin</button>
+    </div>
+
+    <div class="teachers-grid" id="teachersGrid">
+      <div class="teacher-card" data-category="admin"><div class="teacher-img"><img src="images/Mariam 1.jpg" alt="Head Teacher" onerror="this.style.display='none'"><span class="teacher-subject">Head Teacher</span></div><div class="teacher-info"><h3>Ms. Mariam N.</h3><p>Head Teacher • 15+ Years</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="nursery"><div class="teacher-img"><img src="images/Mariam 2.jpg" alt="Teacher" onerror="this.style.display='none'"><span class="teacher-subject">Baby Class</span></div><div class="teacher-info"><h3>Tr. Aisha K.</h3><p>Nursery • Early Childhood</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="lower"><div class="teacher-img"><img src="images/mariam 3.jpg" alt="Teacher" onerror="this.style.display='none'"><span class="teacher-subject">English • P.1 - P.3</span></div><div class="teacher-info"><h3>Tr. Fatuma S.</h3><p>Lower Primary • English</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="upper"><div class="teacher-img"><img src="images/mariam 4.jpg" alt="Teacher" onerror="this.style.display='none'"><span class="teacher-subject">Maths • P.4 - P.7</span></div><div class="teacher-info"><h3>Tr. Ibrahim M.</h3><p>Upper Primary • Mathematics</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="upper"><div class="teacher-img"><img src="images/mariam 5.jpg" alt="Teacher" onerror="this.style.display='none'"><span class="teacher-subject">Science • P.4 - P.7</span></div><div class="teacher-info"><h3>Tr. Grace A.</h3><p>Upper Primary • Science</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="lower"><div class="teacher-img"><img src="images/mariam 6.jpg" alt="Teacher" onerror="this.style.display='none'"><span class="teacher-subject">SST • P.1 - P.3</span></div><div class="teacher-info"><h3>Tr. David O.</h3><p>Lower Primary • SST</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="nursery"><div class="teacher-img"><img src="images/Mariam 8.jpg" alt="Teacher" onerror="this.style.display='none'"><span class="teacher-subject">Top Class</span></div><div class="teacher-info"><h3>Tr. Zainab H.</h3><p>Nursery • Top Class</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+      <div class="teacher-card" data-category="admin"><div class="teacher-img"><img src="images/mariam 9.jpg" alt="Bursar" onerror="this.style.display='none'"><span class="teacher-subject">School Bursar</span></div><div class="teacher-info"><h3>Mr. Hassan K.</h3><p>Admin • Bursar</p><div class="teacher-socials"><a href="https://wa.me/256752638465" target="_blank"><i class="fab fa-whatsapp"></i></a><a href="mailto:mariamjuniorschool@gmail.com"><i class="fas fa-envelope"></i></a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN TEAM CTA -->
+<section class="cta"><div class="container cta-content"><div><span>JOIN OUR TEAM</span><h2>Want To Teach With Us?</h2><p style="color:#fff;opacity:.9;margin-top:8px">We are always looking for passionate teachers.</p></div><a href="index.html#contact" class="btn cta-btn">Contact Us <i class="fas fa-arrow-right"></i></a></div></section>
+
+<footer class="footer"><div class="footer-bottom"><div class="container"><p>&copy; <span id="year"></span> Mariam Junior School - Zirobwe. All Rights Reserved.</p></div></div></footer>
+
+<a href="https://wa.me/256752638465?text=Hello%20Mariam%20Junior%20School%2C%20I%20want%20to%20ask%20about%20admissions" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat with us</span></a>
+<a href="#" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btns = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".teacher-card");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (filter === "all" || card.dataset.category === filter) ? "block" : "none";
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam Junior School - Zirobwe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{color:#333;line-height:1.6;background:#fff}
+.container{max-width:1200px;margin:auto;padding:0 20px}
+.section{padding:80px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:50px;text-decoration:none;font-weight:600;font-size:14px;transition:.3s;border:none;cursor:pointer}
+.primary-btn{background:#1a6b3c;color:#fff}
+.primary-btn:hover{background:#14552f;transform:translateY(-2px)}
+.secondary-btn{background:#fff;color:#1a6b3c}
+.secondary-btn:hover{background:#f1f1f1}
+.top-bar{background:#0f3d22;color:#fff;font-size:13px;padding:8px 0}
+.top-content{display:flex;justify-content:space-between;align-items:center}
+.top-content i{margin-right:6px;color:#ffcc00}
+.top-content span{margin:0 10px}
+.social-icons a{color:#fff;margin-left:12px}
+.social-icons a:hover{color:#ffcc00}
+.header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,.08)}
+.nav-content{display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.logo-icon img{width:100%;height:100%;object-fit:contain}
+.logo h1{font-size:24px;line-height:1;color:#1a6b3c;letter-spacing:1px}
+.logo p{font-size:11px;letter-spacing:2px;font-weight:700;color:#333}
+.logo p span{color:#ff9900}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;color:#333;font-weight:500;font-size:14px}
+nav a.active,nav a:hover{color:#1a6b3c}
+.apply-btn{background:#ff9900;color:#fff;padding:10px 22px;border-radius:50px;text-decoration:none;font-weight:600;font-size:14px}
+.apply-btn:hover{background:#e68a00}
+.menu-toggle{display:none;background:none;border:none;font-size:22px;cursor:pointer}
+/* HERO - SLIDING IMAGES */
+.hero{position:relative;min-height:600px;display:flex;align-items:center;color:#fdfdfd;overflow:hidden;background:#0f3d22}
+.hero-slides{position:absolute;inset:0;z-index:1}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:scale(1);transition:opacity 1.2s ease}
+.hero-slide.active{opacity:1;animation:heroZoom 6s ease forwards}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(1, 94, 40, 0.986)) 0%, rgba(19, 78, 43, 0.7) 50%, rgba(247, 250, 248, 0) 100%);z-index:2}
+.hero-content{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:40px;width:100%}
+.hero-text{max-width:620px}
+.welcome{display:inline-block;background:#ff9900;color:#fff;padding:8px 16px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+.hero-text h2{font-size:48px;line-height:1.15}
+.hero-text h2 span{color:#ff9900}
+.hero-text p{margin:16px 0 28px;opacity:.9;line-height:1.7}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:28px;max-width:300px;text-align:center;flex-shrink:0}
+.hero-card i{font-size:38px;color:#ff9900;margin-bottom:12px}
+.hero-card h3{font-size:20px;margin-bottom:8px}
+.hero-card p{font-size:14px;opacity:.9;line-height:1.6}
+.hero-dots{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+.hero-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.5);border:none;cursor:pointer;padding:0;transition:.3s}
+.hero-dot.active{background:#ff9900;width:30px;border-radius:20px}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);width:45px;height:45px;border-radius:50%;border:none;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;z-index:4}
+.hero-arrow:hover{background:#ff9900}
+.hero-prev{left:20px}
+.hero-next{right:20px}
+@media(max-width:900px){
+  .hero-content{flex-direction:column;text-align:center}
+  .hero-buttons{justify-content:center}
+  .hero-text h2{font-size:32px}
+  .hero-card{max-width:100%}
+  .hero-arrow{display:none}
+}
+/* FEATURES */
+.features{margin-top:-50px;position:relative;z-index:3}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feature-card{background:#fff;padding:30px 22px;border-radius:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.feature-icon{width:60px;height:60px;background:#e8f5ee;color:#1a6b3c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 15px}
+.feature-card h3{font-size:17px;margin-bottom:8px}
+.feature-card p{font-size:13px;color:#666}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-image{position:relative}
+.image-box{height:380px;border-radius:18px;overflow:hidden;background:#eee}
+.image-box img{width:100%;height:100%;object-fit:cover}
+.experience{background:#ff9900;color:#fff;padding:14px 22px;border-radius:12px;position:absolute;bottom:-15px;left:30px;display:inline-block}
+.experience strong{display:block}
+.section-label{color:#1a6b3c;font-weight:700;letter-spacing:2px;font-size:13px}
+.about-content h2,.section-heading h2{font-size:36px;line-height:1.2;margin:12px 0 18px}
+.about-content h2 span,.section-heading h2 span{color:#1a6b3c}
+.about-content p{color:#666;margin-bottom:14px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 28px}
+.about-points i{color:#1a6b3c;margin-right:8px}
+/* ACADEMICS / LIFE */
+.section-heading{text-align:center;max-width:650px;margin:0 auto 45px}
+.section-heading p{color:#666}
+.academic-grid,.life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.life-grid{grid-template-columns:repeat(4,1fr)}
+.academic-card,.life-card{background:#fff;border:1px solid #eee;padding:30px;border-radius:16px;transition:.3s}
+.academic-card:hover,.life-card:hover{transform:translateY(-6px);box-shadow:0 15px 30px rgba(0,0,0,.08)}
+.academic-icon,.life-icon{width:60px;height:60px;background:#fff3e0;color:#ff9900;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.academic-card h3,.life-card h3{margin-bottom:10px}
+.academic-card p,.life-card p{color:#666;font-size:14px;margin-bottom:14px}
+.academic-card a{color:#1a6b3c;text-decoration:none;font-weight:600;font-size:14px}
+/* ADMISSION */
+.admission{background:#f8fbf9}
+.admission-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.admission-steps{margin:25px 0}
+.step{display:flex;gap:18px;margin-bottom:20px;align-items:flex-start}
+.step>span{background:#1a6b3c;color:#fff;min-width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.admission-card{background:#1a6b3c;color:#fff;padding:38px;text-align:center;border-radius:18px}
+.admission-card i{font-size:40px;color:#ffcc00}
+.admission-card h3{margin:15px 0 10px;font-size:22px}
+.admission-btn{display:inline-block;margin-top:20px;background:#ff9900;color:#fff;padding:12px 26px;border-radius:50px;text-decoration:none;font-weight:600}
+/* NEWS */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.news-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;display:flex}
+.news-date{background:#1a6b3c;color:#fff;min-width:75px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px}
+.news-date strong{font-size:26px}
+.news-content{padding:20px}
+.news-category{font-size:11px;font-weight:700;color:#ff9900;letter-spacing:1px}
+.news-content h3{font-size:17px;margin:8px 0}
+.news-content p{font-size:13px;color:#666;margin-bottom:10px}
+.news-content a{color:#1a6b3c;text-decoration:none;font-weight:600;font-size:13px}
+/* CTA */
+.cta{background:#ff9900;color:#fff;padding:55px 0}
+.cta-content{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-content span{font-weight:700;letter-spacing:1px;font-size:13px}
+.cta-content h2{font-size:30px;margin-top:8px;max-width:600px}
+.cta-btn{background:#fff;color:#333}
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.contact-item{display:flex;gap:16px;margin-bottom:22px}
+.contact-icon{width:50px;height:50px;background:#e8f5ee;color:#1a6b3c;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item h3{font-size:16px}
+.contact-item p{color:#666;font-size:14px}
+.contact-form{background:#fff;border:1px solid #eee;padding:28px;border-radius:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.form-group input,.form-group textarea{width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:10px;outline:none;font-size:14px}
+.form-group input:focus,.form-group textarea:focus{border-color:#1a6b3c}
+/* FOOTER */
+.footer{background:#0f3d22;color:#fff;padding:60px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:35px;padding-bottom:40px}
+.footer-logo{display:flex;gap:12px;align-items:center;margin-bottom:15px}
+.footer-logo h2{font-size:22px}
+.footer-logo p{font-size:11px;letter-spacing:2px}
+.footer-links h3,.footer-contact h3{margin-bottom:18px;font-size:16px}
+.footer-links a{display:block;color:#ccc;text-decoration:none;margin-bottom:10px;font-size:14px}
+.footer-links a:hover{color:#ffcc00}
+.footer-contact p{color:#ccc;font-size:14px;margin-bottom:10px}
+.footer-contact i{margin-right:8px;color:#ffcc00}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding:18px 0;text-align:center;font-size:13px;color:#ccc}
+.back-top{position:fixed;bottom:25px;right:25px;width:48px;height:48px;background:#1a6b3c;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0;visibility:hidden;transition:.3s;z-index:99}
+.back-top.visible{opacity:1;visibility:visible}
+.whatsapp-float{position:fixed;bottom:25px;left:25px;width:58px;height:58px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 25px rgba(37,211,102,.5);z-index:99}
+.whatsapp-tooltip{position:absolute;left:68px;top:50%;transform:translateY(-50%);background:#333;color:#fff;font-size:13px;padding:7px 12px;border-radius:8px;white-space:nowrap;opacity:0;visibility:hidden;transition:.3s}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1;visibility:visible}
+@media(max-width:900px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .academic-grid,.news-grid,.life-grid{grid-template-columns:1fr 1fr}
+  .about-grid,.admission-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  nav.show{display:flex}
+  .menu-toggle{display:block}
+  .apply-btn{display:none}
+  .top-content{flex-direction:column;gap:5px;text-align:center}
+  .features{margin-top:0;padding-top:40px}
+}
+@media(max-width:550px){
+  .feature-grid,.academic-grid,.news-grid,.life-grid,.form-row{grid-template-columns:1fr}
+  .hero-text h2{font-size:30px}
+  .cta-content{flex-direction:column;text-align:center;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container top-content">
+    <div><i class="fas fa-phone"></i> +256 787 241742 / +256 752 638465 <span>|</span> <i class="fas fa-envelope"></i> mariamjuniorschool@gmail.com</div>
+    <div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container nav-content">
+    <div class="logo">
+      <div class="logo-icon"><img src="images/logo.png" alt="logo"></div>
+      <div><h1>MARIAM</h1><p>JUNIOR SCHOOL <span>ZIROBWE</span></p></div>
+    </div>
+    <nav id="navMenu">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#academics">Academics</a>
+      <a href="admission.html">Admissions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="teachers.html">Teachers</a>
+      <a href="news.html">News</a>
+      <a href="payments.html">Pay Fees</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="admission.html" class="apply-btn">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- HERO - SLIDING IMAGES BACKGROUND -->
+<section id="home" class="hero">
+  <div class="hero-slides" id="heroSlides">
+    <img src="images/Mariam 1.jpg" class="hero-slide active" alt="Pupils Learning" onerror="this.style.display='none'">
+    <img src="images/Mariam 2.jpg" class="hero-slide" alt="Sports Day" onerror="this.style.display='none'">
+    <img src="images/mariam 3.jpg" class="hero-slide" alt="School Event" onerror="this.style.display='none'">
+    <img src="images/mariam 4.jpg" class="hero-slide" alt="Music & Culture" onerror="this.style.display='none'">
+    <img src="images/Mariam graduation.jpg" class="hero-slide" alt="Graduation" onerror="this.style.display='none'">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="welcome">WELCOME TO MARIAM JUNIOR SCHOOL</span>
+      <h2>Nurturing Young Minds,<br><span>Building Bright Futures</span></h2>
+      <p>A caring and inspiring learning environment where every child is encouraged to discover their potential, develop confidence and prepare for a successful future.</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn primary-btn">Discover Our School <i class="fas fa-arrow-right"></i></a>
+        <a href="admission.html" class="btn secondary-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <i class="fas fa-graduation-cap"></i>
+      <h3>Quality Education</h3>
+      <p>Inspiring excellence through education, discipline and character development.</p>
+    </div>
+  </div>
+  <button class="hero-arrow hero-prev" id="heroPrev" aria-label="Previous">‹</button>
+  <button class="hero-arrow hero-next" id="heroNext" aria-label="Next">›</button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container feature-grid">
+    <div class="feature-card"><div class="feature-icon"><i class="fas fa-book-open"></i></div><h3>Quality Education</h3><p>Strong academic foundations and effective teaching.</p></div>
+    <div class="feature-card"><div class="feature-icon"><i class="fas fa-child"></i></div><h3>Child Development</h3><p>Supporting intellectual, social, physical and emotional growth.</p></div>
+    <div class="feature-card"><div class="feature-icon"><i class="fas fa-users"></i></div><h3>Qualified Teachers</h3><p>Dedicated teachers committed to every learner's success.</p></div>
+    <div class="feature-card"><div class="feature-icon"><i class="fas fa-heart"></i></div><h3>Safe Environment</h3><p>A friendly, secure and supportive environment for every child.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container about-grid">
+    <div class="about-image">
+      <div class="image-box"><img src="images/baby.jpg" alt="Pupils" onerror="this.src='images/Mariam 1.jpg'"></div>
+      <div class="experience"><strong>Excellence</strong><span>in Education</span></div>
+    </div>
+    <div class="about-content">
+      <span class="section-label">ABOUT OUR SCHOOL</span>
+      <h2>A Place Where <span>Children Thrive</span></h2>
+      <p>Mariam Junior School - Zirobwe is committed to providing quality education in a caring, disciplined and supportive environment.</p>
+      <p>We believe every child has unique abilities. Our teachers build strong academic foundations while encouraging creativity, confidence, leadership and good character.</p>
+      <div class="about-points">
+        <div><i class="fas fa-check-circle"></i> Child-centred learning</div>
+        <div><i class="fas fa-check-circle"></i> Experienced teaching staff</div>
+        <div><i class="fas fa-check-circle"></i> Strong moral values</div>
+        <div><i class="fas fa-check-circle"></i> Co-curricular activities</div>
+      </div>
+      <a href="#contact" class="btn primary-btn">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="section">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">ACADEMICS</span><h2>Building Strong <span>Academic Foundations</span></h2><p>Our programmes help learners develop knowledge, skills and confidence.</p></div>
+    <div class="academic-grid">
+      <div class="academic-card"><div class="academic-icon"><i class="fas fa-book"></i></div><h3>Primary Education</h3><p>Strong foundations in literacy, numeracy and key subjects.</p><a href="admission.html">Learn More <i class="fas fa-arrow-right"></i></a></div>
+      <div class="academic-card"><div class="academic-icon"><i class="fas fa-flask"></i></div><h3>Science & Technology</h3><p>Encouraging curiosity, innovation and problem-solving.</p><a href="admission.html">Learn More <i class="fas fa-arrow-right"></i></a></div>
+      <div class="academic-card"><div class="academic-icon"><i class="fas fa-palette"></i></div><h3>Creative Arts</h3><p>Express through art, music, drama and creative activities.</p><a href="admission.html">Learn More <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="section admission">
+  <div class="container admission-grid">
+    <div>
+      <span class="section-label">ADMISSIONS</span>
+      <h2>Give Your Child a <span>Great Start</span></h2>
+      <p>We welcome parents looking for a nurturing, disciplined and quality learning environment.</p>
+      <div class="admission-steps">
+        <div class="step"><span>01</span><div><h3>Submit Application</h3><p>Complete the admission application form.</p></div></div>
+        <div class="step"><span>02</span><div><h3>School Assessment</h3><p>Learners may be assessed per school requirements.</p></div></div>
+        <div class="step"><span>03</span><div><h3>Admission</h3><p>Successful applicants receive admission information.</p></div></div>
+      </div>
+      <a href="admission.html" class="btn primary-btn">Apply Now</a>
+    </div>
+    <div class="admission-card"><i class="fas fa-user-plus"></i><h3>Admissions Open</h3><p>Enquire today about available places for your child.</p><a href="admission.html" class="admission-btn">Make an Enquiry</a></div>
+  </div>
+</section>
+
+<!-- SCHOOL LIFE -->
+<section id="school-life" class="section">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">SCHOOL LIFE</span><h2>Learning Beyond <span>the Classroom</span></h2></div>
+    <div class="life-grid">
+      <div class="life-card"><div class="life-icon"><i class="fas fa-futbol"></i></div><h3>Sports</h3><p>Football, athletics and other sporting activities.</p></div>
+      <div class="life-card"><div class="life-icon"><i class="fas fa-music"></i></div><h3>Music & Drama</h3><p>Explore creativity through music and performance.</p></div>
+      <div class="life-card"><div class="life-icon"><i class="fas fa-users"></i></div><h3>Clubs</h3><p>Teamwork, communication and leadership skills.</p></div>
+      <div class="life-card"><div class="life-icon"><i class="fas fa-tree"></i></div><h3>Environment</h3><p>Activities promoting environmental responsibility.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section news">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">LATEST NEWS</span><h2>What's Happening <span>At Our School</span></h2></div>
+    <div class="news-grid" id="homeNewsGrid">
+      <article class="news-card"><div class="news-date"><strong>15</strong><span>SEP</span></div><div class="news-content"><span class="news-category">SCHOOL EVENT</span><h3>Parents and Teachers Meeting</h3><p>Parents are invited to attend our meeting.</p><a href="news.html">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-card"><div class="news-date"><strong>22</strong><span>SEP</span></div><div class="news-content"><span class="news-category">SPORTS</span><h3>Inter-School Sports Day</h3><p>Our learners will participate in an exciting sports event.</p><a href="news.html">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-card"><div class="news-date"><strong>30</strong><span>SEP</span></div><div class="news-content"><span class="news-category">ACADEMICS</span><h3>End of Term Assessments</h3><p>Learners will undertake end-of-term assessments.</p><a href="news.html">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container cta-content">
+    <div><span>JOIN OUR SCHOOL COMMUNITY</span><h2>Let's Build Your Child's Bright Future Together.</h2></div>
+    <a href="#contact" class="btn cta-btn">Get In Touch <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">CONTACT US</span><h2>We'd Love to <span>Hear From You</span></h2></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-location-dot"></i></div><div><h3>Our Location</h3><p>Zirobwe, Luweero District, Uganda</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone"></i></div><div><h3>Phone</h3><p>MTN: +256 787 241742<br>Airtel / WhatsApp: +256 752 638465</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h3>Email</h3><p>mariamjuniorschool@gmail.com</p></div></div>
+        <div class="contact-item"><div class="contact-icon"><i class="fas fa-clock"></i></div><div><h3>School Hours</h3><p>Mon - Fri: 8:00 AM - 5:00 PM</p><p>Sat: 9:00 AM - 12:00 PM</p></div></div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="contactName" placeholder="Enter your name" required></div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="contactEmail" placeholder="Enter your email" required></div>
+        </div>
+        <div class="form-group"><label>Subject</label><input type="text" id="contactSubject" placeholder="Enter subject"></div>
+        <div class="form-group"><label>Message</label><textarea id="contactMessage" rows="5" placeholder="Write your message..." required></textarea></div>
+        <button type="submit" class="btn primary-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+        <p id="contactSuccess" style="display:none;color:#1a6b3c;font-weight:600;margin-top:12px">✅ Opening WhatsApp... Please press SEND.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="footer-logo"><div class="logo-icon"><img src="images/logo.png" alt="logo"></div><div><h2>MARIAM</h2><p>JUNIOR SCHOOL</p></div></div><p>Nurturing young minds, building strong character and preparing children for a bright future.</p></div>
+    <div class="footer-links"><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About Us</a><a href="#academics">Academics</a><a href="admission.html">Admissions</a><a href="#contact">Contact</a></div>
+    <div class="footer-links"><h3>School</h3><a href="news.html">News & Events</a><a href="gallery.html">Gallery</a><a href="teachers.html">Teachers</a><a href="payments.html">Pay Fees</a><a href="AdminDashboard.html">Admin</a></div>
+    <div class="footer-contact"><h3>Contact Us</h3><p><i class="fas fa-location-dot"></i> Zirobwe, Luweero District</p><p><i class="fas fa-phone"></i> +256 787 241742 / +256 752 638465</p><p><i class="fas fa-envelope"></i> mariamjuniorschool@gmail.com</p></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; <span id="year"></span> Mariam Junior School - Zirobwe. All Rights Reserved.</p></div></div>
+</footer>
+
+<a href="https://wa.me/256752638465?text=Hello%20Mariam%20Junior%20School" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat with us</span></a>
+<a href="#home" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("navMenu");
+  const backTop = document.getElementById("backTop");
+
+  // Mobile menu
+  menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("show");
+    const icon = menuToggle.querySelector("i");
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-times");
+  });
+  document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("show");
+      menuToggle.querySelector("i").classList.add("fa-bars");
+      menuToggle.querySelector("i").classList.remove("fa-times");
+    });
+  });
+
+  // Active nav + Back to top
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll("nav a");
+  window.addEventListener("scroll", () => {
+    let current = "home";
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 180) current = s.id; });
+    navLinks.forEach(l => { l.classList.toggle("active", l.getAttribute("href") === "#" + current); });
+    backTop.classList.toggle("visible", window.scrollY > 500);
+  });
+
+  // HERO SLIDESHOW - ONE PLACE ONLY
+  const slides = document.querySelectorAll(".hero-slide");
+  const dotsBox = document.getElementById("heroDots");
+  if (slides.length && dotsBox) {
+    let current = 0, timer;
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.className = "hero-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Slide " + (i + 1));
+      dot.addEventListener("click", () => { showSlide(i); restart(); });
+      dotsBox.appendChild(dot);
+    });
+    const dots = dotsBox.querySelectorAll(".hero-dot");
+    function showSlide(n) {
+      slides[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      current = (n + slides.length) % slides.length;
+      const el = slides[current];
+      el.classList.remove("active");
+      void el.offsetWidth;
+      el.classList.add("active");
+      dots[current].classList.add("active");
+    }
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(current + 1), 5000);
+    }
+    document.getElementById("heroPrev").addEventListener("click", () => { showSlide(current - 1); restart(); });
+    document.getElementById("heroNext").addEventListener("click", () => { showSlide(current + 1); restart(); });
+    const hero = document.querySelector(".hero");
+    hero.addEventListener("mouseenter", () => clearInterval(timer));
+    hero.addEventListener("mouseleave", restart);
+    restart();
+  }
+
+  // CONTACT FORM - SAVE TO ADMIN + WHATSAPP
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const subject = document.getElementById("contactSubject").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
+      if (!name || !email || !message) { alert("Please fill in Name, Email and Message."); return; }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) { alert("Please enter a valid email address."); return; }
+
+      // Save to Admin Dashboard
+      try {
+        let msgs = JSON.parse(localStorage.getItem("mariam_msgs") || "[]");
+        msgs.push({ name, email, subject: subject || "General Enquiry", message, date: new Date().toLocaleDateString() });
+        localStorage.setItem("mariam_msgs", JSON.stringify(msgs));
+      } catch(err) {}
+
+      const text = `Hello Mariam Junior School - Zirobwe,\nI have a message from the website.\n\n*Name:* ${name}\n*Email:* ${email}\n*Subject:* ${subject || "General Enquiry"}\n\n*Message:*\n${message}`;
+      window.open(`https://wa.me/256752638465?text=${encodeURIComponent(text)}`, "_blank");
+      document.getElementById("contactSuccess").style.display = "block";
+      setTimeout(() => { alert(`Thank you ${name}! WhatsApp is open. Please press SEND.`); }, 500);
+      contactForm.reset();
+    });
+  }
+
+  // LOAD ADMIN NEWS ON HOMEPAGE
+  try {
+    const saved = JSON.parse(localStorage.getItem("mariam_news") || "[]");
+    if (saved.length) {
+      const grid = document.getElementById("homeNewsGrid");
+      const first = saved[saved.length - 1];
+      const d = new Date(first.date + "T00:00:00");
+      const day = isNaN(d) ? "•" : String(d.getDate()).padStart(2, "0");
+      const mon = isNaN(d) ? "" : d.toLocaleString("en", { month: "short" }).toUpperCase();
+      grid.innerHTML = `<article class="news-card"><div class="news-date"><strong>${day}</strong><span>${mon}</span></div><div class="news-content"><span class="news-category">${first.cat.toUpperCase()}</span><h3>${first.title}</h3><p>${first.desc.substring(0, 80)}...</p><a href="news.html">Read More <i class="fas fa-arrow-right"></i></a></div></article>` + grid.innerHTML;
+    }
+  } catch(e) {}
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>

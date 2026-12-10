@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News & Calendar - Mariam Junior School - Zirobwe</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.featured-news{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.08)}
+.featured-img{position:relative;min-height:320px}
+.featured-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.news-badge{position:absolute;top:18px;left:18px;background:#ff9900;color:#fff;padding:7px 14px;border-radius:50px;font-size:12px;font-weight:700}
+.featured-content{padding:35px}
+.featured-content h2{font-size:26px;margin:12px 0}
+.featured-content p{color:#666;margin-bottom:12px}
+.news-category{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1a6b3c;text-transform:uppercase}
+.filter-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter-btn{padding:10px 22px;border:1px solid #ddd;background:#fff;border-radius:50px;cursor:pointer;font-weight:600}
+.filter-btn.active,.filter-btn:hover{background:#1a6b3c;color:#fff;border-color:#1a6b3c}
+.news-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.news-page-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;transition:.3s}
+.news-page-card:hover{transform:translateY(-6px);box-shadow:0 15px 30px rgba(0,0,0,.08)}
+.news-page-img{position:relative;height:200px;overflow:hidden;background:#eee}
+.news-page-img img{width:100%;height:100%;object-fit:cover}
+.news-page-date{position:absolute;bottom:12px;left:12px;background:#1a6b3c;color:#fff;padding:8px 14px;border-radius:10px;text-align:center;line-height:1}
+.news-page-date strong{display:block;font-size:18px}
+.news-page-date span{font-size:11px;letter-spacing:1px}
+.news-page-content{padding:20px}
+.news-page-content h3{font-size:17px;margin:8px 0}
+.news-page-content p{font-size:13px;color:#666;margin-bottom:12px}
+.read-more{color:#1a6b3c;text-decoration:none;font-weight:600;font-size:13px;cursor:pointer}
+.calendar-list{max-width:800px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.calendar-item{display:flex;align-items:center;gap:20px;background:#fff;padding:18px 22px;border-radius:14px;border:1px solid #eee}
+.cal-date{background:#1a6b3c;color:#fff;min-width:64px;height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.cal-date strong{font-size:22px;line-height:1}
+.cal-date span{font-size:11px;letter-spacing:1px}
+.calendar-item h3{font-size:16px}
+.calendar-item p{font-size:13px;color:#666}
+.cal-tag{margin-left:auto;padding:6px 12px;border-radius:50px;font-size:11px;font-weight:700;flex-shrink:0}
+.cal-tag.event{background:#fff3e0;color:#e68a00}
+.cal-tag.sports{background:#e8f5ee;color:#1a6b3c}
+.cal-tag.academics{background:#eef2ff;color:#4a5bd4}
+.cal-tag.holiday{background:#ffeef0;color:#d43a4a}
+.cal-tag.announcement{background:#f0f0f0;color:#333}
+.news-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.news-modal.show{display:flex}
+.news-modal-box{background:#fff;padding:30px;border-radius:16px;max-width:500px;width:100%;position:relative}
+.news-modal-close{position:absolute;top:10px;right:18px;font-size:28px;cursor:pointer}
+.news-modal-box h3{margin-bottom:12px;font-size:20px}
+.news-modal-box p{color:#666;font-size:14px;line-height:1.7}
+@media(max-width:900px){
+  .featured-news,.news-page-grid{grid-template-columns:1fr}
+  .featured-img{min-height:250px;position:relative}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="container top-content"><div><i class="fas fa-phone"></i> +256 787 241742 / +256 752 638465 <span>|</span> <i class="fas fa-envelope"></i> mariamjuniorschool@gmail.com</div><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div></div>
+
+<header class="header">
+  <div class="container nav-content">
+    <div class="logo"><div class="logo-icon"><img width="70" src="images/logo.png" alt="logo"></div><div><h1>MARIAM</h1><p>JUNIOR SCHOOL <span>ZIROBWE</span></p></div></div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#academics">Academics</a><a href="admission.html">Admissions</a><a href="gallery.html">Gallery</a><a href="teacher.html">Teachers</a><a href="news.html" class="active">News</a><a href="payments.html">Pay Fees</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="admission.html" class="apply-btn">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section class="page-hero"><div class="container"><h2>News & School Calendar</h2><p>Home / News & Calendar</p></div></section>
+
+<!-- FEATURED NEWS -->
+<section class="section" style="padding-bottom:0">
+  <div class="container">
+    <div class="featured-news">
+      <div class="featured-img"><img src="images/mariam 10.jpg" alt="Featured News" onerror="this.src='images/Mariam 1.jpg'"><span class="news-badge">FEATURED</span></div>
+      <div class="featured-content">
+        <span class="news-category">SCHOOL EVENT • 15 SEP 2026</span>
+        <h2>Parents & Teachers Meeting — All Parents Invited</h2>
+        <p>Join us to discuss your child's progress, term performance, and plans for the next term. Your presence matters!</p>
+        <p><i class="fas fa-clock"></i> 9:00 AM • <i class="fas fa-location-dot"></i> School Main Hall</p>
+        <a href="#calendar" class="btn primary-btn">View Full Calendar <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS FILTER + GRID -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">LATEST NEWS</span><h2>What's Happening <span>At Our School</span></h2></div>
+
+    <div class="filter-btns">
+      <button class="filter-btn active" data-filter="all">All News</button>
+      <button class="filter-btn" data-filter="event">Events</button>
+      <button class="filter-btn" data-filter="sports">Sports</button>
+      <button class="filter-btn" data-filter="academics">Academics</button>
+      <button class="filter-btn" data-filter="announcement">Announcements</button>
+    </div>
+
+    <div class="news-page-grid" id="newsGrid">
+      <article class="news-page-card" data-category="event"><div class="news-page-img"><img src="images/Mariam 1.jpg" alt="Parents Meeting"><div class="news-page-date"><strong>15</strong><span>SEP</span></div></div><div class="news-page-content"><span class="news-category">SCHOOL EVENT</span><h3>Parents and Teachers Meeting</h3><p>Parents are invited to attend our upcoming meeting to discuss learner progress.</p><a class="read-more" data-title="Parents and Teachers Meeting" data-desc="Parents are invited to attend our upcoming meeting. We will discuss learner progress, discipline, and plans for next term. Time: 9:00 AM, Venue: Main Hall. Please come with your child's report.">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-page-card" data-category="sports"><div class="news-page-img"><img src="images/Mariam 2.jpg" alt="Sports Day"><div class="news-page-date"><strong>22</strong><span>SEP</span></div></div><div class="news-page-content"><span class="news-category">SPORTS</span><h3>Inter-School Sports Day</h3><p>Our learners will compete in football, athletics and relays.</p><a class="read-more" data-title="Inter-School Sports Day" data-desc="Our learners will compete in football, athletics, netball and relays against neighbouring schools. Parents are welcome to come and cheer. Pupils should wear full sports uniform.">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-page-card" data-category="academics"><div class="news-page-img"><img src="images/mariam 3.jpg" alt="Assessments"><div class="news-page-date"><strong>30</strong><span>SEP</span></div></div><div class="news-page-content"><span class="news-category">ACADEMICS</span><h3>End of Term Assessments</h3><p>Learners will sit for end-of-term assessments in all subjects.</p><a class="read-more" data-title="End of Term Assessments" data-desc="End of term assessments start on 30th September. Please ensure your child revises, sleeps early and comes with all requirements. Results will be shared during the parents meeting.">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-page-card" data-category="announcement"><div class="news-page-img"><img src="images/mariam 4.jpg" alt="Holiday"><div class="news-page-date"><strong>05</strong><span>OCT</span></div></div><div class="news-page-content"><span class="news-category">ANNOUNCEMENT</span><h3>Term Holiday Starts</h3><p>School closes for holidays. Report back date will be communicated.</p><a class="read-more" data-title="Term Holiday Starts" data-desc="School closes for holidays on 5th October. Holiday work will be given to all classes. Parents should pick children by 12:00 PM.">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-page-card" data-category="event"><div class="news-page-img"><img src="images/Mariam graduation.jpg" alt="Graduation"><div class="news-page-date"><strong>12</strong><span>OCT</span></div></div><div class="news-page-content"><span class="news-category">SCHOOL EVENT</span><h3>Graduation & Prize Giving Day</h3><p>We celebrate our Top Class and P.7 candidates.</p><a class="read-more" data-title="Graduation & Prize Giving Day" data-desc="Join us to celebrate our Top Class graduands and P.7 candidates. Best performers will be awarded. Parents, friends and well-wishers are all welcome.">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+      <article class="news-page-card" data-category="sports"><div class="news-page-img"><img src="images/mariam 6.jpg" alt="Football"><div class="news-page-date"><strong>18</strong><span>OCT</span></div></div><div class="news-page-content"><span class="news-category">SPORTS</span><h3>Football Finals</h3><p>Our football team reaches the district finals!</p><a class="read-more" data-title="Football Finals" data-desc="Our school football team has reached the district finals! Come and support our boys and girls. Match starts at 2:00 PM at Zirobwe Playground.">Read More <i class="fas fa-arrow-right"></i></a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOL CALENDAR -->
+<section class="section" id="calendar" style="background:#f8fbf9;padding-top:50px">
+  <div class="container">
+    <div class="section-heading"><span class="section-label">SCHOOL CALENDAR</span><h2>Term <span>Calendar 2026</span></h2><p>Important dates for this term. Save them!</p></div>
+    <div class="calendar-list">
+      <div class="calendar-item"><div class="cal-date"><strong>15</strong><span>SEP</span></div><div><h3>Parents & Teachers Meeting</h3><p>Main Hall • 9:00 AM</p></div><span class="cal-tag event">EVENT</span></div>
+      <div class="calendar-item"><div class="cal-date"><strong>22</strong><span>SEP</span></div><div><h3>Inter-School Sports Day</h3><p>School Ground • All Day</p></div><span class="cal-tag sports">SPORTS</span></div>
+      <div class="calendar-item"><div class="cal-date"><strong>30</strong><span>SEP</span></div><div><h3>End of Term Assessments Begin</h3><p>All Classes • 8:00 AM</p></div><span class="cal-tag academics">EXAMS</span></div>
+      <div class="calendar-item"><div class="cal-date"><strong>05</strong><span>OCT</span></div><div><h3>Term Holiday Starts</h3><p>Pick up by 12:00 PM</p></div><span class="cal-tag holiday">HOLIDAY</span></div>
+      <div class="calendar-item"><div class="cal-date"><strong>12</strong><span>OCT</span></div><div><h3>Graduation & Prize Giving</h3><p>Main Hall • 10:00 AM</p></div><span class="cal-tag event">EVENT</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS POPUP -->
+<div class="news-modal" id="newsModal"><div class="news-modal-box"><span class="news-modal-close" id="newsModalClose">&times;</span><h3 id="modalTitle"></h3><p id="modalDesc"></p><a href="https://wa.me/256752638465" target="_blank" class="btn primary-btn" style="background:#25D366;margin-top:15px"><i class="fab fa-whatsapp"></i> Ask About This</a></div></div>
+
+<footer class="footer"><div class="footer-bottom"><div class="container"><p>&copy; <span id="year"></span> Mariam Junior School - Zirobwe. All Rights Reserved.</p></div></div></footer>
+<a href="https://wa.me/256752638465?text=Hello%20Mariam%20Junior%20School" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat with us</span></a>
+<a href="#" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("newsGrid");
+
+  // 1. LOAD NEWS ADDED FROM ADMIN
+  try {
+    const saved = JSON.parse(localStorage.getItem("mariam_news") || "[]");
+    saved.forEach(n => {
+      const d = new Date(n.date + "T00:00:00");
+      const day = isNaN(d) ? "•" : String(d.getDate()).padStart(2, "0");
+      const mon = isNaN(d) ? "" : d.toLocaleString("en", { month: "short" }).toUpperCase();
+      const catMap = { "School Event": "event", "Sports": "sports", "Academics": "academics", "Announcement": "announcement" };
+      const cat = catMap[n.cat] || "announcement";
+      const card = document.createElement("article");
+      card.className = "news-page-card";
+      card.dataset.category = cat;
+      card.innerHTML = `<div class="news-page-img"><img src="images/Mariam 1.jpg" alt=""><div class="news-page-date"><strong>${day}</strong><span>${mon}</span></div></div><div class="news-page-content"><span class="news-category">${n.cat.toUpperCase()}</span><h3></h3><p></p><a class="read-more">Read More <i class="fas fa-arrow-right"></i></a></div>`;
+      card.querySelector("h3").textContent = n.title;
+      card.querySelector("p").textContent = n.desc;
+      const link = card.querySelector(".read-more");
+      link.dataset.title = n.title;
+      link.dataset.desc = n.desc;
+      grid.prepend(card);
+    });
+  } catch(e) {}
+
+  // 2. FILTER
+  const btns = document.querySelectorAll(".filter-btn");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      grid.querySelectorAll(".news-page-card").forEach(c => {
+        c.style.display = (f === "all" || c.dataset.category === f) ? "block" : "none";
+      });
+    });
+  });
+
+  // 3. READ MORE MODAL - DELEGATED (works for Admin news too)
+  const modal = document.getElementById("newsModal");
+  const titleEl = document.getElementById("modalTitle");
+  const descEl = document.getElementById("modalDesc");
+  grid.addEventListener("click", (e) => {
+    const link = e.target.closest(".read-more");
+    if (!link) return;
+    e.preventDefault();
+    titleEl.textContent = link.dataset.title || "";
+    descEl.textContent = link.dataset.desc || "";
+    modal.classList.add("show");
+  });
+  document.getElementById("newsModalClose").addEventListener("click", () => modal.classList.remove("show"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("show"); });
+});
+</script>
+</body>
+</html>

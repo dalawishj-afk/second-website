@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admissions - Mariam Junior School - Zirobwe</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+.page-hero h2{font-size:36px}
+.page-hero p{opacity:.8;margin-top:5px}
+.admission-page-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:35px;align-items:start}
+.admission-form-wrap h2{font-size:30px;margin:10px 0}
+.admission-form-wrap>p{color:#666;margin-bottom:25px}
+.admission-form{background:#fff;border:1px solid #eee;padding:28px;border-radius:16px}
+.admission-form h3{font-size:17px;color:#1a6b3c;margin:20px 0 14px;padding-bottom:8px;border-bottom:1px solid #eee}
+.admission-form select{width:100%;padding:12px 14px;border:1px solid #ddd;border-radius:10px;outline:none}
+.form-check{display:flex;gap:10px;align-items:center;margin:15px 0;font-size:14px}
+.success-msg{background:#e8f5ee;color:#1a6b3c;padding:12px;border-radius:10px;text-align:center;margin-top:15px;font-weight:600}
+.info-box{background:#fff;border:1px solid #eee;padding:24px;border-radius:16px;margin-top:20px}
+.info-box h3{margin-bottom:14px}
+.info-box ul{list-style:none}
+.info-box li{margin-bottom:10px;font-size:14px}
+.info-box li i{color:#1a6b3c;margin-right:8px}
+.admission-card{background:#1a6b3c;color:#fff;padding:24px;border-radius:16px}
+.admission-card i{font-size:26px;margin-bottom:10px;display:block}
+.pay-link-box{background:#fff8e1;border:1px dashed #ff9900;padding:16px;border-radius:12px;margin-top:16px;text-align:center}
+@media(max-width:900px){.admission-page-grid{grid-template-columns:1fr}}
+@media print{
+  .top-bar,.header,.page-hero,.footer,.whatsapp-float,.back-top,.section{display:none !important}
+  #printArea{display:block !important}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="container top-content"><div><i class="fas fa-phone"></i> +256 787 241742 / +256 752 638465 <span>|</span> <i class="fas fa-envelope"></i> mariamjuniorschool@gmail.com</div></div></div>
+
+<header class="header">
+  <div class="container nav-content">
+    <div class="logo"><div class="logo-icon"><img width="70" src="images/logo.png" alt="logo"></div><div><h1>MARIAM</h1><p>JUNIOR SCHOOL <span>ZIROBWE</span></p></div></div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#academics">Academics</a><a href="admission.html" class="active">Admissions</a><a href="gallery.html">Gallery</a><a href="teacher.html">Teachers</a><a href="news.html">News</a><a href="payments.html">Pay Fees</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="admission.html" class="apply-btn">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<section class="page-hero"><div class="container"><h2>Admissions Open</h2><p>Home / Admissions</p></div></section>
+
+<section class="section">
+  <div class="container admission-page-grid">
+    <div class="admission-form-wrap">
+      <span class="section-label">ADMISSION FORM</span>
+      <h2>Apply For Your Child</h2>
+      <p>Fill the form below. We will contact you within 2 working days.</p>
+
+      <form id="admissionForm" class="admission-form">
+        <h3>Child Information</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Child's Full Name *</label><input type="text" id="childName" placeholder="e.g. Aisha Nakato" required></div>
+          <div class="form-group"><label>Date of Birth *</label><input type="date" id="dob" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Gender *</label><select id="gender" required><option value="">Select Gender</option><option>Female</option><option>Male</option></select></div>
+          <div class="form-group"><label>Class Applying For *</label><select id="classApply" required><option value="">Select Class</option><option>Baby Class</option><option>Middle Class</option><option>Top Class</option><option>P.1</option><option>P.2</option><option>P.3</option><option>P.4</option><option>P.5</option><option>P.6</option><option>P.7</option></select></div>
+        </div>
+        <div class="form-group"><label>Previous School (if any)</label><input type="text" id="prevSchool" placeholder="Previous school name"></div>
+
+        <h3>Parent / Guardian Information</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Parent Full Name *</label><input type="text" id="parentName" placeholder="Parent name" required></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" id="parentPhone" placeholder="+256 7XX XXX XXX" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" id="parentEmail" placeholder="Email address"></div>
+          <div class="form-group"><label>Residence / Village</label><input type="text" id="residence" placeholder="e.g. Zirobwe Town"></div>
+        </div>
+        <div class="form-group"><label>Message / Notes</label><textarea id="message" rows="3" placeholder="Anything we should know about your child?"></textarea></div>
+
+        <div class="form-check"><input type="checkbox" id="agree" required><label for="agree">I agree that the information provided is correct.</label></div>
+
+        <!-- ONLY ONE SET OF BUTTONS -->
+        <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+          <button type="submit" class="btn primary-btn" style="flex:1;justify-content:center">Submit via WhatsApp <i class="fab fa-whatsapp"></i></button>
+          <button type="button" id="downloadPdfBtn" class="btn secondary-btn" style="flex:1;justify-content:center;border:1px solid #1a6b3c;color:#1a6b3c;background:#fff">Download PDF <i class="fas fa-file-pdf"></i></button>
+        </div>
+        <p id="formSuccess" class="success-msg" style="display:none"></p>
+
+        <!-- PAYMENT LINK - NOW HAS ID payNowLink -->
+        <div class="pay-link-box">
+          <p style="margin:0 0 10px;font-size:14px"><strong>Next Step:</strong> Pay Admission Fee to secure your child's place</p>
+          <a href="payments.html?purpose=Admission Fee" id="payNowLink" class="btn primary-btn" style="justify-content:center;background:#ff9900;width:100%">Pay Admission Fee Now <i class="fas fa-arrow-right"></i></a>
+          <p style="font-size:12px;color:#666;margin:8px 0 0">MTN MoMo 0787 241 742 • Airtel Money 0752 638 465 • Bank • Secure</p>
+        </div>
+      </form>
+    </div>
+
+    <div>
+      <div class="admission-card"><i class="fas fa-clock"></i><h3>School Hours</h3><p>Mon - Fri: 8:00 AM - 5:00 PM<br>Sat: 9:00 AM - 12:00 PM</p></div>
+      <div class="info-box">
+        <h3><i class="fas fa-file-alt"></i> Requirements</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> Copy of Birth Certificate</li>
+          <li><i class="fas fa-check"></i> 2 Passport Photos</li>
+          <li><i class="fas fa-check"></i> Previous Report Card (if any)</li>
+          <li><i class="fas fa-check"></i> Medical / Immunization Card</li>
+        </ul>
+      </div>
+      <div class="info-box" style="background:#e8f5ee;border-color:#1a6b3c">
+        <h3><i class="fas fa-money-bill-wave"></i> Pay School Fees</h3>
+        <p style="font-size:14px">Pay Admission Fee, School Fees, Uniform & Transport online.</p>
+        <a href="payments.html" class="btn primary-btn" style="width:100%;justify-content:center;margin-top:10px;background:#ff9900">Pay Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="info-box">
+        <h3><i class="fas fa-phone"></i> Need Help?</h3>
+        <p>Call Admissions: <strong>+256 787 241742 / +256 752 638465</strong></p>
+        <p>Email: mariamjuniorschool@gmail.com</p>
+        <a href="https://wa.me/256752638465" target="_blank" class="btn primary-btn" style="background:#25D366;margin-top:10px"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINT AREA - OUTSIDE GRID -->
+<div id="printArea" style="display:none">
+  <div style="text-align:center;border-bottom:3px solid #1a6b3c;padding-bottom:15px;margin-bottom:20px">
+    <h1 style="color:#1a6b3c;margin:0">MARIAM JUNIOR SCHOOL</h1>
+    <p style="margin:2px 0;font-weight:700;letter-spacing:2px">ZIROBWE • LUWEERO DISTRICT</p>
+    <p style="margin:2px 0;font-size:13px">Tel: +256 787 241742 / +256 752 638465 | Email: mariamjuniorschool@gmail.com</p>
+    <h2 style="margin-top:15px">ADMISSION APPLICATION FORM</h2>
+  </div>
+  <div id="printContent" style="font-size:15px;line-height:2"></div>
+  <div style="margin-top:40px;display:flex;justify-content:space-between">
+    <div>Parent Signature: ____________________</div>
+    <div>Date: ____________________</div>
+  </div>
+  <div style="margin-top:30px;background:#f8fbf9;padding:15px;border-radius:10px;font-size:13px">
+    <strong>For Official Use Only:</strong><br>
+    Received By: _________________ &nbsp; Date: _________________ &nbsp; Admission No: _________________<br>
+    Class Admitted To: _________________ &nbsp; Signature: _________________
+  </div>
+</div>
+
+<footer class="footer"><div class="footer-bottom"><div class="container"><p>&copy; <span id="year"></span> Mariam Junior School - Zirobwe. All Rights Reserved.</p></div></div></footer>
+<a href="https://wa.me/256752638465?text=Hello%20Mariam%20Junior%20School" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat with us</span></a>
+<a href="#" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("admissionForm");
+  if (!form) return;
+
+  function getData(){
+    return {
+      childName: document.getElementById("childName").value.trim(),
+      dob: document.getElementById("dob").value,
+      gender: document.getElementById("gender").value,
+      classApply: document.getElementById("classApply").value,
+      prevSchool: document.getElementById("prevSchool").value.trim(),
+      parentName: document.getElementById("parentName").value.trim(),
+      parentPhone: document.getElementById("parentPhone").value.trim(),
+      parentEmail: document.getElementById("parentEmail").value.trim(),
+      residence: document.getElementById("residence").value.trim(),
+      message: document.getElementById("message").value.trim()
+    };
+  }
+
+  function isValid(d){
+    if(!d.childName || !d.dob || !d.gender || !d.classApply || !d.parentName || !d.parentPhone){
+      alert("Please fill all required fields marked *");
+      return false;
+    }
+    return true;
+  }
+
+  function savePrefill(d){
+    localStorage.setItem("mariam_pay_prefill", JSON.stringify({
+      pupil: d.childName,
+      pupilClass: d.classApply,
+      payer: d.parentName,
+      phone: d.parentPhone,
+      purpose: "Admission Fee"
+    }));
+  }
+
+  // 1. SUBMIT VIA WHATSAPP
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = getData();
+    if(!isValid(d)) return;
+
+    // Save to Admin + save for payment page
+    try{
+      let apps = JSON.parse(localStorage.getItem("mariam_apps") || "[]");
+      apps.push({...d, date: new Date().toLocaleDateString()});
+      localStorage.setItem("mariam_apps", JSON.stringify(apps));
+    }catch(err){}
+    savePrefill(d);
+
+    const text = `Hello Mariam Junior School - Zirobwe,
+I want to apply for admission.
+
+*CHILD INFORMATION*
+Name: ${d.childName}
+Date of Birth: ${d.dob}
+Gender: ${d.gender}
+Class Applying For: ${d.classApply}
+Previous School: ${d.prevSchool || "None"}
+
+*PARENT / GUARDIAN*
+Name: ${d.parentName}
+Phone: ${d.parentPhone}
+Email: ${d.parentEmail || "Not provided"}
+Residence: ${d.residence || "Not provided"}
+
+*MESSAGE*
+${d.message || "No extra message"}`;
+
+    const url = `https://wa.me/256752638465?text=${encodeURIComponent(text)}`;
+    const success = document.getElementById("formSuccess");
+    success.style.display = "block";
+    success.innerHTML = `✅ Application ready in WhatsApp! Please press SEND. <br>Next: <a href="payments.html?purpose=Admission Fee" style="color:#b89600;font-weight:700">Click here to Pay Admission Fee →</a>`;
+    window.open(url, "_blank");
+  });
+
+  // 2. PAYMENT LINK - AUTO-FILL PAYMENTS PAGE
+  document.getElementById("payNowLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    const d = getData();
+    savePrefill(d);
+    window.location.href = "payments.html?purpose=Admission Fee";
+  });
+
+  // 3. DOWNLOAD PDF
+  document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+    const d = getData();
+    if(!isValid(d)) return;
+
+    document.getElementById("printContent").innerHTML = `
+      <h3>Child Information</h3>
+      <strong>Child's Name:</strong> ${d.childName}<br>
+      <strong>Date of Birth:</strong> ${d.dob}<br>
+      <strong>Gender:</strong> ${d.gender}<br>
+      <strong>Class Applying For:</strong> ${d.classApply}<br>
+      <strong>Previous School:</strong> ${d.prevSchool || "None"}<br><br>
+      <h3>Parent / Guardian Information</h3>
+      <strong>Parent Name:</strong> ${d.parentName}<br>
+      <strong>Phone:</strong> ${d.parentPhone}<br>
+      <strong>Email:</strong> ${d.parentEmail || "Not provided"}<br>
+      <strong>Residence:</strong> ${d.residence || "Not provided"}<br>
+      <strong>Message / Notes:</strong> ${d.message || "None"}<br>
+    `;
+    const area = document.getElementById("printArea");
+    area.style.display = "block";
+    let style = document.createElement("style");
+    style.id = "printStyle";
+    style.innerHTML = `@media print{ body *{visibility:hidden} #printArea, #printArea *{visibility:visible} #printArea{position:absolute;left:0;top:0;width:100%;padding:20px;display:block !important} }`;
+    document.head.appendChild(style);
+    window.print();
+    setTimeout(() => { area.style.display = "none"; document.getElementById("printStyle")?.remove(); }, 500);
+  });
+});
+</script>
+</body>
+</html>
